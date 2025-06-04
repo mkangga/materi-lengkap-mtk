@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Lengkap Matematika Kelas 10</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: Aplikasi ini dirancang sebagai dasbor modular satu halaman. Struktur ini dipilih untuk kemudahan navigasi, memungkinkan siswa untuk langsung melompat ke topik yang diminati tanpa harus menggulir materi secara linear. Setiap topik utama (SPLDV, Fungsi Kuadrat, Statistika, Peluang) disajikan dalam 'kartu' atau 'bagian' terpisah yang berisi teks ringkas, visualisasi interaktif, dan alat kalkulator. Alur pengguna dirancang untuk eksplorasi aktif: baca konsep, coba alat interaktifnya, lihat hasilnya secara visual, lalu hubungkan kembali ke teori. Pendekatan ini mengubah pembelajaran pasif menjadi pengalaman langsung yang menarik dan memperkuat pemahaman konsep. -->
+    <!-- Visualization & Content Choices: 
+    - SPLDV: Goal=Memahami & Menyelesaikan. Method=Visualisasi grafik interaktif (Chart.js) dan kalkulator langkah-demi-langkah (JS). Interaction=Input nilai, lihat perpotongan garis dan solusi. Justification=Mengubah masalah abstrak menjadi visual dan proses penyelesaian yang jelas. Library=Chart.js.
+    - Fungsi Kuadrat: Goal=Menjelajahi hubungan parameter & bentuk grafik. Method=Slider interaktif yang memanipulasi grafik parabola (Chart.js). Interaction=Menggeser slider a, b, c dan melihat perubahan parabola secara real-time. Justification=Memberikan pemahaman intuitif yang mendalam tentang dampak setiap koefisien. Library=Chart.js.
+    - Statistika: Goal=Membandingkan & Menganalisis data. Method=Grafik batang dinamis (Chart.js) dan kalkulator ukuran data. Interaction=Input data, lihat ringkasan statistik (mean, median, modus, dll.) & visualisasinya. Justification=Menyederhanakan perhitungan yang rumit dan menunjukkan cara data dapat divisualisasikan. Library=Chart.js.
+    - Peluang: Goal=Membedakan & Menghitung kemungkinan. Method=Kalkulator Permutasi/Kombinasi dan simulator lempar dadu/koin. Interaction=Input nilai untuk kalkulator, klik untuk simulasi. Justification=Membantu membedakan konsep yang sering tertukar (permutasi/kombinasi) dan menghubungkan probabilitas teoretis dengan hasil dunia nyata. Library=Vanilla JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link.active { color: #0D9488; border-bottom-color: #0D9488; }
+        .nav-link:not(.active) { border-bottom-color: transparent; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .interactive-card { transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; }
+        .interactive-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .btn-primary { background-color: #0D9488; color: white; transition: background-color 0.3s; }
+        .btn-primary:hover { background-color: #0F766E; }
+        .slider-label { min-width: 50px; text-align: right; }
+        .prose { max-width: none; } /* Allow prose to take full width of its container */
+        .prose h3 { color: #0D9488; margin-top: 1.5em; margin-bottom: 0.5em; font-size: 1.25em; font-weight: 600;}
+        .prose h4 { color: #115E59; margin-top: 1.25em; margin-bottom: 0.4em; font-size: 1.1em; font-weight: 600;}
+        .prose p { margin-bottom: 1em; line-height: 1.6; }
+        .prose ul { list-style-type: disc; margin-left: 1.5em; margin-bottom: 1em; }
+        .prose li { margin-bottom: 0.5em; }
+        .prose strong { color: #0F766E; }
+        .prose em { font-style: italic; color: #047857; }
+        .prose table { width: 100%; margin-bottom: 1em; border-collapse: collapse; }
+        .prose th, .prose td { border: 1px solid #D1D5DB; padding: 0.5em 0.75em; text-align: left; }
+        .prose th { background-color: #E0F2F1; font-weight: 600; }
+        .prose code { background-color: #E0F2F1; padding: 0.2em 0.4em; margin: 0; font-size: 85%; border-radius: 3px; }
+        .math-formula { font-family: 'Courier New', Courier, monospace; background-color: #e9f5f4; padding: 2px 5px; border-radius: 3px; color: #065f46; }
+        .analogy { background-color: #E0F2F1; border-left: 4px solid #0D9488; padding: 1em; margin-bottom: 1em; border-radius: 0 8px 8px 0; }
+        .analogy p:last-child { margin-bottom: 0; }
+        .example-box { background-color: #f0fdfa; border: 1px solid #a7f3d0; padding: 1em; margin-top: 1em; margin-bottom: 1em; border-radius: 8px; }
+        .example-box h5 { font-weight: bold; color: #065f46; margin-bottom: 0.5em; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl md:text-2xl font-bold text-teal-700">Matematika Keren K10</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#spl" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 hover:text-teal-600 border-b-2">Persamaan Linear</a>
+                        <a href="#fungsi-kuadrat" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 hover:text-teal-600 border-b-2">Fungsi Kuadrat</a>
+                        <a href="#statistika" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 hover:text-teal-600 border-b-2">Statistika</a>
+                        <a href="#peluang" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 hover:text-teal-600 border-b-2">Peluang</a>
+                    </div>
+                </div>
+                 <div class="md:hidden">
+                    <select id="mobile-nav" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                        <option value="#spl">Persamaan Linear</option>
+                        <option value="#fungsi-kuadrat">Fungsi Kuadrat</option>
+                        <option value="#statistika">Statistika</option>
+                        <option value="#peluang">Peluang</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- Section: Sistem Persamaan & Pertidaksamaan Linear -->
+        <section id="spl" class="content-section space-y-8 prose">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-teal-800">Bab 1: Sistem Persamaan & Pertidaksamaan Linear</h2>
+                <p class="mt-2 text-lg text-gray-600">Memecahkan misteri dalam kehidupan sehari-hari, dari belanja hingga alokasi budget!</p>
+            </div>
+            <p>Pernah nggak sih kamu bingung pas mau bayar belanjaan bareng temen? Atau mikir gimana caranya biar uang jajan cukup buat seminggu dengan berbagai kebutuhan? Nah, tanpa sadar, kamu itu udah bersentuhan sama yang namanya Sistem Persamaan dan Pertidaksamaan Linear, lho! Bab ini bakal ngajak kamu jadi 'problem solver' handal buat masalah-masalah kayak gitu. Banyak situasi dalam hidup yang ternyata bisa dimodelkan dan dipecahkan menggunakan alat ini, membuatnya jadi salah satu topik matematika yang paling aplikatif.</p>
+
+            <h3>1.1. Kenalan dengan Persamaan Linear: Apa Sih Itu?</h3>
+            <p>Persamaan linear itu intinya kalimat matematika yang pakai tanda sama dengan (<span class="math-formula">=</span>) dan variabelnya (huruf pengganti angka, biasanya <span class="math-formula">x</span> atau <span class="math-formula">y</span>) cuma punya pangkat satu, alias nggak ada kuadrat-kuadratan atau pangkat tiga. Jadi, kalau digambar, bentuknya bakal jadi garis lurus (linear). Ciri-ciri utamanya adalah variabelnya berpangkat satu, tidak ada perkalian antar variabel dalam satu suku (misalnya, tidak ada bentuk <span class="math-formula">xy</span>), selalu menggunakan tanda sama dengan (<span class="math-formula">=</span>), dan jika dilakukan operasi penjumlahan, pengurangan, perkalian, atau pembagian dengan bilangan yang sama (selain nol untuk perkalian/pembagian) pada kedua ruas, solusi persamaannya tidak akan berubah.</p>
+            <div class="analogy">
+                <p>Bayangin aja persamaan linear itu kayak <strong>neraca atau timbangan yang seimbang</strong>. Apa pun yang kamu taruh di sisi kiri, beratnya harus sama persis dengan yang di sisi kanan. Kalau nggak seimbang, ya bukan persamaan namanya! Keseimbangan ini harus selalu terjaga. Jika satu sisi ditambah, sisi lain juga harus ditambah dengan jumlah yang sama agar tetap seimbang.</p>
+            </div>
+            <p>Misalnya, kamu beli 2 buku tulis (kita sebut harga 1 buku itu '<span class="math-formula">x</span>') dan 1 pulpen (harga 1 pulpen itu '<span class="math-formula">y</span>'). Totalnya kamu bayar Rp10.000. Nah, itu bisa ditulis jadi persamaan linear: <span class="math-formula">2x + y = 10.000</span>. Simpel, kan? Ini adalah contoh bagaimana transaksi sehari-hari bisa diterjemahkan ke dalam bahasa matematika.</p>
+            <p>Ada beberapa jenis persamaan linear yang perlu diketahui:</p>
+            <ul>
+                <li><strong>Persamaan Linear Satu Variabel (PLSV):</strong> Bentuk umumnya <span class="math-formula">ax + b = 0</span>. Di sini, kita cuma mencari nilai satu variabel saja. Contohnya, kalau ada soal "suatu bilangan jika dikalikan 2 lalu dikurangi 9 hasilnya 3", ini bisa ditulis <span class="math-formula">2x – 9 = 3</span>. Kita tinggal cari nilai <span class="math-formula">x</span>-nya.</li>
+                <li><strong>Persamaan Linear Dua Variabel (PLDV):</strong> Bentuk umumnya <span class="math-formula">ax + by = c</span>. Ini yang sering kita pakai buat soal cerita belanjaan atau perbandingan umur, seperti contoh buku dan pulpen tadi. Variabelnya ada dua, misalnya <span class="math-formula">x</span> dan <span class="math-formula">y</span>.</li>
+                <li><strong>Persamaan Linear Tiga Variabel (PLTV):</strong> Bentuk umumnya <span class="math-formula">ax + by + cz = d</span>. Ini dipakai kalau masalahnya makin kompleks, misalnya menentukan harga tiga jenis barang berbeda atau mencari titik potong tiga bidang dalam ruang.</li>
+            </ul>
+            <p>Memahami jenis-jenis ini membantu kita mengidentifikasi masalah dan memilih cara penyelesaian yang paling pas.</p>
+
+            <h3>1.2. Jurus-Jurus Menyelesaikan Sistem Persamaan Linear Dua Variabel (SPLDV)</h3>
+            <p>Nah, kalau ada lebih dari satu persamaan linear yang saling terkait dan punya variabel yang sama (misalnya, sama-sama punya <span class="math-formula">x</span> dan <span class="math-formula">y</span>), itu namanya Sistem Persamaan Linear. Untuk yang dua variabel (SPLDV), ada beberapa jurus ampuh buat nemuin solusinya, yaitu nilai <span class="math-formula">x</span> dan <span class="math-formula">y</span> yang memenuhi semua persamaan dalam sistem tersebut. Solusi ini, kalau digambarkan dalam grafik, adalah titik di mana garis-garis dari masing-masing persamaan berpotongan.</p>
+            
+            <h4>Metode Substitusi:</h4>
+            <p>Substitusi itu artinya 'menggantikan'. Jadi, kita cari dulu nilai satu variabel dari salah satu persamaan (misalnya, ubah persamaan jadi bentuk <span class="math-formula">y = \dots</span> atau <span class="math-formula">x = \dots</span>). Setelah dapat "ekspresi" untuk variabel itu, kita 'masukin' atau substitusikan ekspresi tersebut ke persamaan lainnya. Dengan begitu, persamaan kedua jadi cuma punya satu variabel dan bisa diselesaikan.</p>
+            <div class="analogy">
+                <p>Analoginya, kayak kamu punya <strong>resep rahasia (nilai satu variabel)</strong> dari satu teman, terus resep itu kamu pakai buat 'memasak' di resep teman yang lain. Nanti bakal ketahuan 'bahan-bahan' lainnya (nilai variabel yang lain).</p>
+            </div>
+            <p>Langkah-langkahnya detailnya begini:</p>
+            <ol>
+                <li>Pilih salah satu persamaan (paling mudah diubah) dan nyatakan satu variabel dalam bentuk variabel lain. Misalnya, dari <span class="math-formula">x + y = 5</span>, kita bisa ubah jadi <span class="math-formula">x = 5 – y</span>.</li>
+                <li>Substitusikan ekspresi variabel yang didapat dari langkah 1 ke persamaan yang lain.</li>
+                <li>Selesaikan persamaan baru tersebut untuk mendapatkan nilai salah satu variabel.</li>
+                <li>Substitusikan nilai variabel yang sudah ditemukan kembali ke salah satu persamaan awal (atau ke ekspresi dari langkah 1) untuk mencari nilai variabel yang satunya lagi.</li>
+            </ol>
+
+            <h4>Metode Eliminasi:</h4>
+            <p>Eliminasi itu artinya 'menghilangkan'. Di sini, kita bakal menghilangkan salah satu variabel dengan cara menjumlahkan atau mengurangkan kedua persamaan. Tapi, sebelum itu, koefisien (angka di depan variabel) dari variabel yang mau dihilangkan itu harus kita samakan dulu di kedua persamaan. Caranya dengan mengalikan persamaan dengan konstanta yang sesuai.</p>
+            <div class="analogy">
+                <p>Analoginya, bayangin kamu punya <strong>dua tumpukan koin</strong> dengan beberapa jenis koin di masing-masing tumpukan. Biar tahu nilai satu jenis koin, kamu 'hilangkan' dulu pengaruh koin jenis lain dengan cara menyamakan jumlahnya di kedua tumpukan (misalnya dengan menambah atau mengurangi koin di salah satu tumpukan agar jenis koin tertentu jumlahnya sama), terus kamu bandingkan selisih nilai total kedua tumpukan.</p>
+            </div>
+            <p>Langkah-langkahnya detailnya begini:</p>
+            <ol>
+                <li>Putuskan variabel mana yang mau dihilangkan.</li>
+                <li>Samakan koefisien variabel tersebut di kedua persamaan dengan mengalikan masing-masing persamaan dengan bilangan yang sesuai.</li>
+                <li>Jika tanda koefisien variabel yang mau dihilangkan itu sama (sama-sama positif atau sama-sama negatif), kurangkan kedua persamaan. Jika tandanya beda, jumlahkan kedua persamaan. Ini akan menghilangkan variabel tersebut.</li>
+                <li>Selesaikan persamaan yang tersisa (yang kini hanya punya satu variabel) untuk mendapatkan nilai variabel tersebut.</li>
+                <li>Ulangi langkah 1-4 untuk variabel yang lain, atau gunakan metode substitusi setelah nilai satu variabel ditemukan.</li>
+            </ol>
+
+            <h4>Metode Campuran (Eliminasi-Substitusi):</h4>
+            <p>Ini jurus gabungan yang paling sering dipakai karena biasanya lebih cepat dan efisien. Pertama, pakai metode eliminasi buat nemuin nilai satu variabel. Setelah nilai satu variabel ketemu, nilai itu disubstitusikan ke salah satu persamaan awal buat nemuin nilai variabel lainnya.</p>
+            <div class="analogy">
+                <p>Analoginya, kayak <strong>kerja tim dalam sebuah game</strong>. Satu pemain (eliminasi) berhasil membuka jalan atau mengalahkan satu musuh, terus teman lainnya (substitusi) langsung masuk memanfaatkan situasi itu buat menyelesaikan misi dengan lebih mudah.</p>
+            </div>
+
+            <h4>Metode Grafik:</h4>
+            <p>Setiap persamaan linear dua variabel itu kalau digambarkan dalam koordinat Kartesius akan membentuk sebuah garis lurus. Nah, solusi dari SPLDV (pasangan nilai <span class="math-formula">x</span> dan <span class="math-formula">y</span> yang memenuhi kedua persamaan) itu adalah <strong>koordinat titik potong</strong> dari kedua garis tersebut. Jika garisnya sejajar dan tidak pernah bertemu, berarti SPLDV tidak punya solusi. Jika garisnya berimpit (satu garis menumpuk di atas garis lainnya), berarti SPLDV punya tak hingga banyaknya solusi.</p>
+            <div class="analogy">
+                <p>Analoginya, kayak kamu janjian sama teman di <strong>persimpangan jalan</strong>. Titik temu kalian (persimpangan itu) adalah solusinya. Kalau jalan kalian sejajar dan nggak pernah ketemu, ya nggak ada titik temu.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg interactive-card">
+                    <h3 class="text-xl font-semibold mb-4 text-teal-700">Kalkulator SPLDV Interaktif</h3>
+                    <p class="text-gray-600 mb-4 text-base">Masukkan koefisien dari dua persamaan linear dua variabel (SPLDV) bentuk <span class="math-formula">ax + by = c</span> untuk menemukan solusinya. Coba gunakan contoh soal cerita di bawah ini!</p>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-medium">Persamaan 1:</p>
+                            <div class="flex items-center space-x-2">
+                                <input type="number" id="a1" class="w-16 p-2 border rounded" placeholder="a₁" value="5"> x +
+                                <input type="number" id="b1" class="w-16 p-2 border rounded" placeholder="b₁" value="3"> y =
+                                <input type="number" id="c1" class="w-16 p-2 border rounded" placeholder="c₁" value="12000">
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-medium">Persamaan 2:</p>
+                            <div class="flex items-center space-x-2">
+                                <input type="number" id="a2" class="w-16 p-2 border rounded" placeholder="a₂" value="5"> x +
+                                <input type="number" id="b2" class="w-16 p-2 border rounded" placeholder="b₂" value="2"> y =
+                                <input type="number" id="c2" class="w-16 p-2 border rounded" placeholder="c₂" value="10000">
+                            </div>
+                        </div>
+                        <button id="solveSpl" class="w-full btn-primary font-bold py-2 px-4 rounded-lg">Pecahkan!</button>
+                    </div>
+                    <div id="spl-solution" class="mt-4 p-4 bg-teal-50 rounded-lg hidden text-base"></div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg interactive-card">
+                    <h3 class="text-xl font-semibold mb-4 text-teal-700">Visualisasi Grafik SPLDV</h3>
+                    <p class="text-gray-600 mb-4 text-base">Lihat bagaimana kedua persamaan membentuk garis lurus pada grafik. Titik potongnya adalah solusi dari sistem persamaan tersebut!</p>
+                    <div class="chart-container">
+                        <canvas id="splChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h5>Contoh Soal Cerita SPLDV dan Pembahasannya:</h5>
+                <p>Yuk, kita pecahin kasus belanjaan Sopyan! Dia beli 5 pulpen dan 3 buku harganya Rp12.000. Temennya, Heri, di toko yang sama beli 5 pulpen dan 2 buku harganya Rp10.000. Berapakah harga 1 buku dan 1 pulpen?</p>
+                <p><strong>Pembahasan:</strong></p>
+                <p>Kita misalkan dulu harga 1 pulpen itu <span class="math-formula">x</span> dan harga 1 buku itu <span class="math-formula">y</span>.</p>
+                <p>Dari belanjaan Sopyan, kita dapat persamaan: <span class="math-formula">5x + 3y = 12000</span> (Persamaan 1)</p>
+                <p>Dari belanjaan Heri, kita dapat persamaan: <span class="math-formula">5x + 2y = 10000</span> (Persamaan 2)</p>
+                <p>Kita pakai metode campuran yuk!</p>
+                <p><strong>Langkah 1: Eliminasi <span class="math-formula">x</span></strong> (karena koefisien <span class="math-formula">x</span> sudah sama, yaitu 5)</p>
+                <p><span class="math-formula">(5x + 3y = 12000)</span></p>
+                <p><span class="math-formula">(5x + 2y = 10000)</span></p>
+                <p>------------------ <span class="math-formula">−</span> (dikurangi)</p>
+                <p><span class="math-formula">(3y - 2y) = (12000 - 10000)</span></p>
+                <p><span class="math-formula">y = 2000</span></p>
+                <p>Wah, ketemu nih harga 1 buku (<span class="math-formula">y</span>) itu Rp2.000!</p>
+                <p><strong>Langkah 2: Substitusi nilai <span class="math-formula">y</span> ke salah satu persamaan</strong> (misal Persamaan 2 biar angkanya lebih kecil)</p>
+                <p><span class="math-formula">5x + 2y = 10000</span></p>
+                <p><span class="math-formula">5x + 2(2000) = 10000</span></p>
+                <p><span class="math-formula">5x + 4000 = 10000</span></p>
+                <p><span class="math-formula">5x = 10000 - 4000</span></p>
+                <p><span class="math-formula">5x = 6000</span></p>
+                <p><span class="math-formula">x = 6000 / 5</span></p>
+                <p><span class="math-formula">x = 1200</span></p>
+                <p>Dapat deh harga 1 pulpen (<span class="math-formula">x</span>) itu Rp1.200!</p>
+                <p>Jadi, harga 1 buku adalah Rp2.000 dan harga 1 pulpen adalah Rp1.200. Kalau ditanya harga 1 buku dan 1 pulpen, tinggal dijumlah: Rp2.000 + Rp1.200 = Rp3.200. Gampang kan kalau udah tahu jurusnya?</p>
+                <p><em>(Tips: Coba masukkan nilai-nilai ini ke kalkulator SPLDV di atas dan lihat apakah hasilnya sama!)</em></p>
+                <p>Memilih metode yang tepat seringkali bergantung pada bentuk persamaannya. Jika salah satu variabel sudah memiliki koefisien 1 atau -1, substitusi bisa jadi lebih cepat. Namun, eliminasi sangat berguna ketika koefisiennya lebih kompleks, dan metode campuran seringkali memberikan keseimbangan terbaik antara kecepatan dan kemudahan.</p>
+            </div>
+
+            <h3>1.3. Pertidaksamaan Linear: Saat Sesuatu "Nggak Harus Sama Persis"</h3>
+            <p>Kalau persamaan linear pakai tanda '<span class="math-formula">=</span>', pertidaksamaan linear itu pakai tanda ketidaksamaan: '<span class="math-formula">&lt;</span>' (kurang dari), '<span class="math-formula">&gt;</span>' (lebih dari), '<span class="math-formula">&le;</span>' (kurang dari atau sama dengan), atau '<span class="math-formula">&ge;</span>' (lebih dari atau sama dengan). Artinya, nilainya nggak harus pas sama, tapi ada batasannya. Variabelnya tetap pangkat satu, jadi kalau digambar masih berhubungan dengan garis lurus. Pertidaksamaan linear ini sangat berguna untuk memodelkan situasi di mana ada batasan atau syarat minimal/maksimal.</p>
+            <div class="analogy">
+                <p>Pikirin deh, <strong>batas maksimal uang jajan</strong> kamu per minggu itu Rp100.000. Artinya, pengeluaranmu (<span class="math-formula">P</span>) harus kurang dari atau sama dengan Rp100.000, atau ditulis <span class="math-formula">P \le 100.000</span>. Contoh lain, <strong>minimal nilai biar lulus</strong> ujian Matematika itu 75. Berarti, nilaimu (<span class="math-formula">N</span>) harus lebih dari atau sama dengan 75, atau <span class="math-formula">N \ge 75</span>. Bisa juga, "Banyaknya hadiah pada lomba panjat pinang lebih dari 7 buah" (<span class="math-formula">x &gt; 7</span>) atau "Panjang lintasan balap karung lebih dari 2 meter" (<span class="math-formula">p &gt; 2</span>) atau "Pada perlombaan makan kerupuk, panjang tali kerupuk kurang dari 25 cm" (<span class="math-formula">t &lt; 25</span>).</p>
+            </div>
+            
+            <h4>Menentukan Daerah Himpunan Penyelesaian (DHP) untuk Pertidaksamaan Linear Dua Variabel:</h4>
+            <p>Kalau di SPLDV kita cari titik temu (solusi tunggal atau tak hingga), di Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV) kita cari 'daerah kekuasaan' atau area pada grafik yang memenuhi semua syarat pertidaksamaan. Daerah inilah yang disebut Daerah Himpunan Penyelesaian (DHP).</p>
+            <p>Langkah-langkahnya begini:</p>
+            <ol>
+                <li><strong>Ubah jadi Persamaan Garis Batas:</strong> Ganti dulu tanda ketidaksamaan (<span class="math-formula">&lt;, &gt;, &le;, &ge;</span>) jadi tanda sama dengan (<span class="math-formula">=</span>) untuk mendapatkan persamaan garis batasnya. Lalu, gambar garis ini di koordinat Kartesius. Cara gambarnya bisa dengan mencari titik potong sumbu <span class="math-formula">x</span> (saat <span class="math-formula">y=0</span>) dan titik potong sumbu <span class="math-formula">y</span> (saat <span class="math-formula">x=0</span>).</li>
+                <li><strong>Tentukan Jenis Garis (Putus-putus atau Penuh):</strong>
+                    <ul>
+                        <li>Kalau tanda pertidaksamaannya '<span class="math-formula">&lt;</span>' atau '<span class="math-formula">&gt;</span>' (tanpa "sama dengan"), garis batasnya digambar <strong>putus-putus</strong>. Ini artinya titik-titik di garis itu sendiri nggak termasuk dalam solusi. Kayak aturan main, kalau 'kurang dari/lebih dari' batasnya nggak ikut main.</li>
+                        <li>Kalau tanda pertidaksamaannya '<span class="math-formula">&le;</span>' atau '<span class="math-formula">&ge;</span>' (ada "sama dengan"), garis batasnya digambar <strong>penuh (tidak putus-putus)</strong>. Ini artinya titik-titik di garis itu termasuk solusi. Batasnya ikut main!</li>
+                    </ul>
+                </li>
+                <li><strong>Uji Titik:</strong> Pilih satu titik sembarang yang <strong>tidak terletak pada garis batas</strong> (titik uji). Paling gampang biasanya pakai titik <span class="math-formula">(0,0)</span> kalau garisnya nggak lewat situ. Masukkan koordinat titik uji ini ke dalam pertidaksamaan awal (yang masih pakai tanda <span class="math-formula">&lt;, &gt;, &le;, &ge;</span>).</li>
+                <li><strong>Tentukan Daerah Arsiran:</strong>
+                    <ul>
+                        <li>Jika setelah dimasukkan titik uji, pertidaksamaannya jadi pernyataan yang <strong>benar</strong>, berarti daerah yang <strong>memuat titik uji</strong> itulah DHP-nya. Arsir daerah tersebut.</li>
+                        <li>Jika pernyataannya jadi <strong>salah</strong>, berarti daerah yang <strong>tidak memuat titik uji</strong> (daerah seberangnya) yang jadi DHP-nya. Arsir daerah seberangnya itu.</li>
+                    </ul>
+                    Daerah arsiran inilah 'wilayah solusi' kita.
+                </li>
+            </ol>
+
+            <div class="example-box">
+                <h5>Contoh Soal Cerita SPtLDV dan Pembahasannya:</h5>
+                <p>Misalnya, Rogu mau antar barang pake motor. Motornya cuma bisa bawa beban <strong>kurang dari</strong> 24 kg. Satu karung baju beratnya 3 kg (misal jumlah karung baju = <span class="math-formula">x</span>), dan satu karung celana beratnya 2 kg (misal jumlah karung celana = <span class="math-formula">y</span>). Berapa banyak karung baju dan celana yang bisa dibawa Rogu?</p>
+                <p><strong>Pembahasan:</strong></p>
+                <p>Model matematikanya: Total berat baju (<span class="math-formula">3x</span>) ditambah total berat celana (<span class="math-formula">2y</span>) harus kurang dari 24 kg. Jadi, pertidaksamaannya adalah <span class="math-formula">3x + 2y &lt; 24</span>.</p>
+                <p>Karena jumlah karung tidak mungkin negatif, kita juga punya syarat tambahan: <span class="math-formula">x \ge 0</span> dan <span class="math-formula">y \ge 0</span>. Ini berarti DHP kita akan ada di kuadran I.</p>
+                <p>Langkah menggambar DHP untuk <span class="math-formula">3x + 2y &lt; 24</span>:</p>
+                <ol>
+                    <li><strong>Garis Batas:</strong> <span class="math-formula">3x + 2y = 24</span>.
+                        <ul>
+                            <li>Jika <span class="math-formula">x=0</span>, maka <span class="math-formula">2y = 24 \Rightarrow y = 12</span>. Titik potong sumbu <span class="math-formula">y</span> adalah <span class="math-formula">(0,12)</span>.</li>
+                            <li>Jika <span class="math-formula">y=0</span>, maka <span class="math-formula">3x = 24 \Rightarrow x = 8</span>. Titik potong sumbu <span class="math-formula">x</span> adalah <span class="math-formula">(8,0)</span>.</li>
+                        </ul>
+                        Hubungkan titik <span class="math-formula">(0,12)</span> dan <span class="math-formula">(8,0)</span> dengan garis <strong>putus-putus</strong> (karena tandanya '<span class="math-formula">&lt;</span>').
+                    </li>
+                    <li><strong>Uji Titik <span class="math-formula">(0,0)</span>:</strong> Masukkan ke <span class="math-formula">3x + 2y &lt; 24</span>:
+                        <span class="math-formula">3(0) + 2(0) &lt; 24</span>
+                        <span class="math-formula">0 &lt; 24</span>. Pernyataan ini <strong>BENAR</strong>.
+                    </li>
+                    <li><strong>Arsir Daerah:</strong> Karena benar, arsir daerah yang memuat titik <span class="math-formula">(0,0)</span>, yaitu daerah di bawah garis <span class="math-formula">3x + 2y = 24</span>.</li>
+                    <li><strong>Gabungkan dengan <span class="math-formula">x \ge 0</span> dan <span class="math-formula">y \ge 0</span></strong>: Ini berarti kita hanya perhatikan area di sebelah kanan sumbu <span class="math-formula">y</span> dan di atas sumbu <span class="math-formula">x</span>.</li>
+                </ol>
+                <p>DHP-nya adalah daerah segitiga yang dibatasi oleh sumbu <span class="math-formula">x</span>, sumbu <span class="math-formula">y</span>, dan garis putus-putus <span class="math-formula">3x + 2y = 24</span>. Setiap titik <span class="math-formula">(x,y)</span> di dalam daerah arsiran ini (tapi tidak di garis putus-putusnya) adalah kombinasi jumlah karung baju dan celana yang bisa dibawa Rogu. Misalnya, Rogu bisa bawa 5 karung baju dan 1 karung celana (<span class="math-formula">3(5) + 2(1) = 17 &lt; 24</span>).</p>
+                <p>Visualisasi DHP sangat membantu untuk memahami solusi dari pertidaksamaan. Garis putus-putus dan garis penuh adalah detail penting yang menunjukkan apakah batas itu sendiri termasuk solusi atau tidak.</p>
+            </div>
+
+            <h3>Rangkuman Bab 1 & Tips Belajar:</h3>
+            <p>Jadi, Sobat Pintar, persamaan dan pertidaksamaan linear ini alat bantu kita buat mecahin banyak masalah sehari-hari, dari belanja sampai nentuin batasan. Kuncinya, pahami konsep 'keseimbangan' buat persamaan, dan 'batasan' buat pertidaksamaan. Operasi aljabar dasar seperti pindah ruas (yang sebenarnya adalah menambah atau mengurangi kedua ruas dengan bilangan yang sama) harus dikuasai betul.</p>
+            <p>Tips jitu: Banyak latihan soal cerita! Makin sering kamu 'nerjemahin' soal cerita jadi model matematika (persamaan atau pertidaksamaan), makin jago kamu! Jangan takut sama metode eliminasi atau substitusi, anggap aja lagi main teka-teki mencari harta karun (nilai variabelnya).</p>
+            
+            <h4>Tabel 1: Jurus Sakti SPLDV</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Metode</th>
+                        <th>Kapan Cocok Digunakan</th>
+                        <th>Langkah Singkat</th>
+                        <th>Analogi Singkat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Substitusi</strong></td>
+                        <td>Jika salah satu koefisien variabelnya 1 atau -1, atau satu variabel sudah dinyatakan dalam variabel lain.</td>
+                        <td>Ubah 1 persamaan jadi <span class="math-formula">x=\dots</span> atau <span class="math-formula">y=\dots</span>, masukkan ke persamaan lain.</td>
+                        <td>Punya resep rahasia, dipakai di masakan lain.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Eliminasi</strong></td>
+                        <td>Koefisien variabel mudah disamakan, atau ingin langsung menghilangkan satu variabel.</td>
+                        <td>Samakan koefisien satu variabel, lalu jumlahkan/kurangkan kedua persamaan.</td>
+                        <td>Hilangkan satu jenis koin untuk tahu nilai lainnya.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Campuran (Eliminasi-Substitusi)</strong></td>
+                        <td>Paling umum dan seringkali paling efisien untuk banyak kasus.</td>
+                        <td>Eliminasi dulu untuk dapat 1 variabel, lalu substitusi nilai itu ke persamaan awal.</td>
+                        <td>Kerja tim: satu buka jalan, yang lain selesaikan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Grafik</strong></td>
+                        <td>Untuk memahami solusi secara visual, atau ketika diminta secara spesifik.</td>
+                        <td>Gambar garis dari tiap persamaan, titik potongnya adalah solusi.</td>
+                        <td>Janjian di persimpangan jalan.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Dengan memahami kapan menggunakan metode yang tepat, penyelesaian soal SPLDV akan menjadi lebih terarah dan efisien.</p>
+        </section>
+
+        <!-- Section: Fungsi Kuadrat -->
+        <section id="fungsi-kuadrat" class="content-section space-y-8 prose">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-teal-800">Bab 2: Fungsi Kuadrat</h2>
+                <p class="mt-2 text-lg text-gray-600">Jelajahi keindahan kurva parabola yang ada di sekitar kita, dari lintasan bola hingga desain jembatan.</p>
+            </div>
+            <p>Siapa yang suka main basket atau nonton bola? Pernah perhatiin nggak lintasan bola pas dilempar atau ditendang? Bentuknya melengkung cantik, kan? Nah, lengkungan itu ada 'matematika'-nya, lho! Itulah yang bakal kita pelajari di bab Fungsi Kuadrat ini. Kita bakal lihat gimana rumus bisa ngegambarin bentuk-bentuk melengkung di sekitar kita, mulai dari lintasan bola sampai desain arsitektur. Bentuk melengkung ini, yang dikenal sebagai parabola, memiliki karakteristik matematis yang menarik untuk dipelajari.</p>
+
+            <h3>2.1. Apa Itu Fungsi Kuadrat? Kenapa Bentuknya Melengkung?</h3>
+            <p>Fungsi kuadrat itu 'saudaranya' persamaan kuadrat, tapi dia berbentuk fungsi. Artinya, ada input (nilai <span class="math-formula">x</span>) dan output (nilai <span class="math-formula">f(x)</span> atau <span class="math-formula">y</span>). Yang paling khas, variabel <span class="math-formula">x</span>-nya ada yang berpangkat dua (<span class="math-formula">x^2</span>). Inilah penyebab utama kenapa grafiknya jadi melengkung (membentuk parabola), bukan garis lurus lagi seperti pada fungsi linear. Bentuk umum fungsi kuadrat adalah <span class="math-formula">f(x) = ax^2 + bx + c</span>, dengan <span class="math-formula">a, b, c</span> adalah konstanta dan yang paling penting, <span class="math-formula">a \neq 0</span>. Kalau <span class="math-formula">a</span>-nya nol, suku <span class="math-formula">x^2</span>-nya hilang, dan fungsinya jadi linear, bukan kuadrat lagi!</p>
+            <div class="analogy">
+                <p>Bayangin kamu lagi <strong>melempar bola ke atas</strong>. Awalnya bola naik dengan cepat, kemudian melambat, mencapai titik tertinggi, lalu mulai turun lagi, semakin lama semakin cepat hingga menyentuh tanah. Lintasan bola itu, kalau digambar, akan membentuk kurva parabola yang simetris. Atau lihat deh <strong>bentuk jembatan penyeberangan</strong> yang melengkung, kabel-kabel jembatan gantung, atau bahkan <strong>air mancur</strong> yang memancarkan air membentuk lengkungan. Itu semua adalah 'lukisan' dari fungsi kuadrat di dunia nyata. Pangkat dua pada variabel <span class="math-formula">x</span> inilah yang memberikan sifat kelengkungan tersebut.</p>
+            </div>
+
+            <h3>2.2. Mengungkap Rahasia Grafik Parabola (Karakteristik Fungsi Kuadrat)</h3>
+            <p>Grafik fungsi kuadrat itu namanya parabola. Kayak mangkok, bisa kebuka ke atas atau ke bawah. Yuk, kita bedah bagian-bagian pentingnya biar makin kenal! Memahami karakteristik ini membantu kita memprediksi bentuk grafik hanya dengan melihat persamaannya.</p>
+            
+            <h4>Keterbukaan Parabola (Berdasarkan Nilai '<span class="math-formula">a</span>'):</h4>
+            <p>Nilai koefisien '<span class="math-formula">a</span>' (angka di depan <span class="math-formula">x^2</span>) itu kayak sutradaranya, menentukan arah 'terbuka'-nya parabola:</p>
+            <ul>
+                <li>Jika <strong><span class="math-formula">a &gt; 0</span> (positif)</strong>, parabolanya bakal <strong>terbuka ke atas</strong>. Bayangin kayak mangkok lagi nampung air, atau emoji orang lagi senyum 😊. Parabola yang terbuka ke atas ini memiliki nilai <strong>minimum</strong> (titik paling bawah).</li>
+                <li>Jika <strong><span class="math-formula">a &lt; 0</span> (negatif)</strong>, parabolanya bakal <strong>terbuka ke bawah</strong>. Bayangin kayak mangkok tumpah, atau emoji orang lagi cemberut ☹️. Parabola yang terbuka ke bawah ini memiliki nilai <strong>maksimum</strong> (titik paling atas).</li>
+            </ul>
+            <p>Semakin besar nilai mutlak dari <span class="math-formula">a</span> ( <span class="math-formula">|a|</span> ), maka parabola akan terlihat semakin "kurus" atau curam. Sebaliknya, semakin kecil <span class="math-formula">|a|</span>, parabola akan semakin "lebar" atau landai.</p>
+
+            <h4>Sumbu Simetri (<span class="math-formula">x = -b/2a</span>):</h4>
+            <p>Setiap parabola punya sumbu simetri. Ini adalah garis vertikal khayal yang membelah parabola jadi dua bagian yang identik, persis kayak <strong>cermin ajaib</strong> yang memantulkan satu sisi parabola menjadi sisi lainnya. Garis ini selalu melewati titik puncak parabola. Rumus untuk menemukan sumbu simetri adalah <span class="math-formula">x = \frac{-b}{2a}</span>.</p>
+
+            <h4>Titik Puncak/Balik (Ekstrem):</h4>
+            <p>Ini adalah titik paling 'spesial' di parabola, tempat parabola 'berbalik' arah.</p>
+            <ul>
+                <li>Kalau parabolanya terbuka ke atas (<span class="math-formula">a &gt; 0</span>), titik puncaknya adalah <strong>titik terendah (minimum)</strong>.</li>
+                <li>Kalau parabolanya terbuka ke bawah (<span class="math-formula">a &lt; 0</span>), titik puncaknya adalah <strong>titik tertinggi (maksimum)</strong>.</li>
+            </ul>
+            <p>Koordinat titik puncak <span class="math-formula">(x_p, y_p)</span> bisa dicari dengan:</p>
+            <p><span class="math-formula">x_p = \frac{-b}{2a}</span> (sama dengan sumbu simetri)</p>
+            <p><span class="math-formula">y_p = f(x_p) = f(\frac{-b}{2a})</span> atau bisa juga menggunakan rumus <span class="math-formula">y_p = \frac{-D}{4a}</span>, dimana <span class="math-formula">D</span> adalah Diskriminan (<span class="math-formula">D = b^2 - 4ac</span>).</p>
+
+            <h4>Titik Potong Sumbu Y (Saat <span class="math-formula">x=0</span>):</h4>
+            <p>Parabola pasti bakal 'menyapa' atau memotong sumbu Y. Ini terjadi ketika nilai <span class="math-formula">x = 0</span>. Kalau kita masukkan <span class="math-formula">x=0</span> ke persamaan <span class="math-formula">f(x) = ax^2 + bx + c</span>, kita dapat <span class="math-formula">f(0) = a(0)^2 + b(0) + c = c</span>. Jadi, titik potong dengan sumbu Y selalu pada koordinat <span class="math-formula">(0, c)</span>. Gampang kan, tinggal lihat angka konstanta '<span class="math-formula">c</span>' di fungsinya!</p>
+
+            <h4>Titik Potong Sumbu X (Akar-akar Persamaan Kuadrat, saat <span class="math-formula">y=0</span> atau <span class="math-formula">f(x)=0</span>):</h4>
+            <p>Parabola bisa saja memotong sumbu X di dua titik berbeda, atau hanya menyentuh sumbu X di satu titik, atau bahkan tidak memotong sumbu X sama sekali. Ini semua tergantung pada nilai <strong>Diskriminan (<span class="math-formula">D = b^2 - 4ac</span>)</strong> dari persamaan kuadrat <span class="math-formula">ax^2 + bx + c = 0</span>.</p>
+            <ul>
+                <li>Jika <strong><span class="math-formula">D &gt; 0</span></strong>: Grafik memotong sumbu X di <strong>dua titik berbeda</strong>. Ini berarti persamaan kuadrat <span class="math-formula">ax^2 + bx + c = 0</span> punya dua akar real yang berbeda.</li>
+                <li>Jika <strong><span class="math-formula">D = 0</span></strong>: Grafik <strong>menyinggung</strong> sumbu X di <strong>satu titik</strong>. Persamaan kuadratnya punya satu akar real (atau dua akar real kembar). Kayak 'tos' doang sama sumbu X.</li>
+                <li>Jika <strong><span class="math-formula">D &lt; 0</span></strong>: Grafik <strong>tidak memotong maupun menyinggung</strong> sumbu X. Persamaan kuadratnya tidak punya akar real (akarnya imajiner/kompleks). Grafiknya 'ngambang' di atas atau di bawah sumbu X.
+                    <ul>
+                        <li>Lebih lanjut, jika <span class="math-formula">D &lt; 0</span> dan <span class="math-formula">a &gt; 0</span>: Parabola terbuka ke atas dan tidak memotong sumbu X, artinya seluruh grafik berada <strong>di atas sumbu X</strong>. Ini disebut <strong>definit positif</strong>. Parabolanya senyum terus di atas garis.</li>
+                        <li>Jika <span class="math-formula">D &lt; 0</span> dan <span class="math-formula">a &lt; 0</span>: Parabola terbuka ke bawah dan tidak memotong sumbu X, artinya seluruh grafik berada <strong>di bawah sumbu X</strong>. Ini disebut <strong>definit negatif</strong>. Parabolanya cemberut terus di bawah garis.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>Pemahaman diskriminan ini penting karena menghubungkan sifat aljabar dari persamaan kuadrat dengan interpretasi geometris grafiknya.</p>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg interactive-card mt-8">
+                <h3 class="text-xl font-semibold mb-4 text-teal-700">Eksplorasi Parabola Interaktif</h3>
+                <p class="text-gray-600 mb-4 text-base">Geser slider di bawah ini untuk mengubah nilai koefisien <span class="math-formula">a, b,</span> dan <span class="math-formula">c</span> pada fungsi <span class="math-formula">f(x) = ax^2 + bx + c</span>. Perhatikan bagaimana bentuk dan posisi parabola berubah secara langsung di grafik! Hubungkan dengan karakteristik yang baru saja kamu pelajari.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <label for="slider-a" class="font-medium slider-label">a:</label>
+                            <input type="range" id="slider-a" min="-10" max="10" value="1" step="0.1" class="w-full">
+                            <span id="value-a" class="font-mono text-teal-700">1</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <label for="slider-b" class="font-medium slider-label">b:</label>
+                            <input type="range" id="slider-b" min="-20" max="20" value="-4" step="0.1" class="w-full">
+                            <span id="value-b" class="font-mono text-teal-700">-4</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <label for="slider-c" class="font-medium slider-label">c:</label>
+                            <input type="range" id="slider-c" min="-20" max="20" value="5" step="0.1" class="w-full">
+                            <span id="value-c" class="font-mono text-teal-700">5</span>
+                        </div>
+                        <div id="parabola-info" class="mt-4 p-4 bg-gray-50 rounded-lg text-sm space-y-2"></div>
+                    </div>
+                    <div>
+                        <div class="chart-container">
+                            <canvas id="parabolaChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>2.3. Menyusun Sendiri Persamaan Fungsi Kuadrat</h3>
+            <p>Gimana kalau kita yang disuruh bikin persamaan fungsi kuadratnya, tapi cuma dikasih tahu beberapa petunjuk kayak titik-titik yang dilewati grafiknya atau informasi tentang puncaknya? Bisa banget! Ada beberapa skenario dan rumus andalannya:</p>
+
+            <h4>Jika Diketahui Titik Puncak <span class="math-formula">(x_p, y_p)</span> dan Satu Titik Lain <span class="math-formula">(x, y)</span> yang Dilalui Grafik:</h4>
+            <p>Rumus yang digunakan adalah: <span class="math-formula">y = a(x – x_p)^2 + y_p</span>.</p>
+            <p>Ini rumus andalan kalau titik puncaknya udah ketahuan. Langkahnya:</p>
+            <ol>
+                <li>Masukkan koordinat titik puncak <span class="math-formula">(x_p, y_p)</span> ke dalam rumus.</li>
+                <li>Masukkan koordinat titik lain <span class="math-formula">(x, y)</span> yang dilalui ke dalam persamaan dari langkah 1.</li>
+                <li>Selesaikan persamaan tersebut untuk mencari nilai '<span class="math-formula">a</span>'.</li>
+                <li>Setelah nilai '<span class="math-formula">a</span>' ketemu, masukkan kembali nilai '<span class="math-formula">a</span>' dan koordinat titik puncak <span class="math-formula">(x_p, y_p)</span> ke rumus awal untuk mendapatkan persamaan fungsi kuadratnya.</li>
+            </ol>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>Tentukan fungsi kuadrat yang grafiknya memiliki titik puncak <span class="math-formula">(2, 1)</span> dan melalui titik <span class="math-formula">(1, 2)</span>.</p>
+                <p>Penyelesaian:<br>
+                Titik puncak <span class="math-formula">(x_p, y_p) = (2, 1)</span>. Titik lain <span class="math-formula">(x, y) = (1, 2)</span>.<br>
+                <span class="math-formula">y = a(x – x_p)^2 + y_p</span><br>
+                <span class="math-formula">2 = a(1 – 2)^2 + 1</span><br>
+                <span class="math-formula">2 = a(-1)^2 + 1</span><br>
+                <span class="math-formula">2 = a(1) + 1</span><br>
+                <span class="math-formula">2 = a + 1</span><br>
+                <span class="math-formula">a = 2 – 1 = 1</span>.<br>
+                Karena <span class="math-formula">a=1</span> dan titik puncaknya <span class="math-formula">(2,1)</span>, maka fungsi kuadratnya:<br>
+                <span class="math-formula">y = 1(x – 2)^2 + 1</span><br>
+                <span class="math-formula">y = (x^2 – 4x + 4) + 1</span><br>
+                <span class="math-formula">y = x^2 – 4x + 5</span>. Jadi, <span class="math-formula">f(x) = x^2 – 4x + 5</span>.</p>
+            </div>
+
+            <h4>Jika Diketahui Titik Potong dengan Sumbu X di <span class="math-formula">(x_1, 0)</span> dan <span class="math-formula">(x_2, 0)</span>, serta Satu Titik Lain <span class="math-formula">(x, y)</span> yang Dilalui Grafik:</h4>
+            <p>Rumus yang digunakan adalah: <span class="math-formula">y = a(x – x_1)(x – x_2)</span>.</p>
+            <p>Kalau dikasih tahu di mana grafiknya 'napak' di sumbu X, pakai rumus ini. Langkahnya mirip:</p>
+            <ol>
+                <li>Masukkan koordinat titik potong sumbu X, <span class="math-formula">x_1</span> dan <span class="math-formula">x_2</span>, ke dalam rumus.</li>
+                <li>Masukkan koordinat titik lain <span class="math-formula">(x, y)</span> yang dilalui ke dalam persamaan dari langkah 1.</li>
+                <li>Selesaikan untuk mencari nilai '<span class="math-formula">a</span>'.</li>
+                <li>Masukkan kembali nilai '<span class="math-formula">a</span>', <span class="math-formula">x_1</span>, dan <span class="math-formula">x_2</span> ke rumus awal.</li>
+            </ol>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>Tentukan fungsi kuadrat yang memotong sumbu X di titik <span class="math-formula">(-1, 0)</span> dan <span class="math-formula">(3, 0)</span> serta melalui titik <span class="math-formula">(0, -3)</span>.</p>
+                <p>Penyelesaian:<br>
+                <span class="math-formula">x_1 = -1</span>, <span class="math-formula">x_2 = 3</span>. Titik lain <span class="math-formula">(x, y) = (0, -3)</span>.<br>
+                <span class="math-formula">y = a(x – x_1)(x – x_2)</span><br>
+                <span class="math-formula">-3 = a(0 – (-1))(0 – 3)</span><br>
+                <span class="math-formula">-3 = a(1)(-3)</span><br>
+                <span class="math-formula">-3 = -3a</span><br>
+                <span class="math-formula">a = 1</span>.<br>
+                Fungsi kuadratnya:<br>
+                <span class="math-formula">y = 1(x – (-1))(x – 3)</span><br>
+                <span class="math-formula">y = (x+1)(x-3)</span><br>
+                <span class="math-formula">y = x^2 - 3x + x - 3</span><br>
+                <span class="math-formula">y = x^2 – 2x – 3</span>. Jadi, <span class="math-formula">f(x) = x^2 – 2x – 3</span>.</p>
+            </div>
+
+            <h4>Jika Diketahui Tiga Titik Sembarang <span class="math-formula">(x_1, y_1)</span>, <span class="math-formula">(x_2, y_2)</span>, dan <span class="math-formula">(x_3, y_3)</span> yang Dilalui Grafik:</h4>
+            <p>Di sini, kita substitusikan ketiga titik tersebut ke bentuk umum fungsi kuadrat <span class="math-formula">y = ax^2 + bx + c</span>. Ini akan menghasilkan tiga persamaan linear dengan tiga variabel (<span class="math-formula">a, b, c</span>). Kemudian, selesaikan Sistem Persamaan Linear Tiga Variabel (SPLTV) tersebut (misalnya dengan metode eliminasi atau substitusi) untuk menemukan nilai <span class="math-formula">a, b,</span> dan <span class="math-formula">c</span>.</p>
+            <p>Ini agak panjang caranya, karena kita balik lagi pakai jurus SPLTV dari Bab 1 buat nemuin <span class="math-formula">a, b,</span> dan <span class="math-formula">c</span>.</p>
+             <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>Tentukan fungsi kuadrat yang grafiknya melalui titik koordinat <span class="math-formula">(-1, 1)</span>, <span class="math-formula">(0, –4)</span>, dan <span class="math-formula">(1, –5)</span>.</p>
+                <p>Penyelesaian:<br>
+                Substitusikan ketiga titik ke <span class="math-formula">y = ax^2 + bx + c</span>:<br>
+                1. Untuk <span class="math-formula">(-1, 1)</span>: <span class="math-formula">1 = a(-1)^2 + b(-1) + c \Rightarrow 1 = a - b + c</span> (Pers. 1)<br>
+                2. Untuk <span class="math-formula">(0, -4)</span>: <span class="math-formula">-4 = a(0)^2 + b(0) + c \Rightarrow -4 = c</span>. Langsung ketemu nilai <span class="math-formula">c</span>!<br>
+                3. Untuk <span class="math-formula">(1, -5)</span>: <span class="math-formula">-5 = a(1)^2 + b(1) + c \Rightarrow -5 = a + b + c</span> (Pers. 2)<br>
+                Substitusikan <span class="math-formula">c = -4</span> ke Pers. 1 dan Pers. 2:<br>
+                Pers. 1 menjadi: <span class="math-formula">1 = a - b - 4 \Rightarrow a - b = 5</span> (Pers. 3)<br>
+                Pers. 2 menjadi: <span class="math-formula">-5 = a + b - 4 \Rightarrow a + b = -1</span> (Pers. 4)<br>
+                Sekarang kita punya SPLDV dengan Pers. 3 dan Pers. 4:<br>
+                <span class="math-formula">a - b = 5</span><br>
+                <span class="math-formula">a + b = -1</span><br>
+                Eliminasi dengan menjumlahkan kedua persamaan: <span class="math-formula">(a-b) + (a+b) = 5 + (-1) \Rightarrow 2a = 4 \Rightarrow a = 2</span>.<br>
+                Substitusikan <span class="math-formula">a=2</span> ke Pers. 4: <span class="math-formula">2 + b = -1 \Rightarrow b = -3</span>.<br>
+                Jadi, <span class="math-formula">a=2, b=-3, c=-4</span>.<br>
+                Fungsi kuadratnya adalah <span class="math-formula">y = 2x^2 - 3x - 4</span>.</p>
+            </div>
+            <p>Menyediakan rumus yang jelas untuk setiap skenario dan memberikan contoh soal yang relevan adalah kunci. Menghubungkan kembali ke materi SPLTV untuk kasus tiga titik sembarang menunjukkan bagaimana konsep-konsep matematika saling terkait dan membangun satu sama lain.</p>
+
+            <h3>2.4. Fungsi Kuadrat dalam Kehidupan: Dari Balon Udara Sampai Luas Tanah</h3>
+            <p>Fungsi kuadrat itu nggak cuma ada di buku PR, lho. Banyak banget gunanya di dunia nyata! Bentuk parabola yang dihasilkan oleh fungsi kuadrat muncul dalam berbagai fenomena alam dan aplikasi rekayasa.</p>
+            <p>Contoh aplikasi fungsi kuadrat meliputi:</p>
+            <ul>
+                <li><strong>Lintasan Benda yang Dilempar:</strong> Gerakan bola basket yang dilempar ke ring, bola voli yang diservis, bola sepak yang ditendang melambung, peluru yang ditembakkan, bahkan gerakan seorang atlet saat melakukan lompat jauh atau lompat tinggi, semuanya membentuk lintasan parabola.</li>
+                <li><strong>Arsitektur dan Teknik:</strong> Bentuk melengkung pada jembatan, atap stadion, atau pembuatan talang air seringkali menggunakan prinsip fungsi kuadrat untuk kekuatan dan estetika.</li>
+                <li><strong>Optimasi:</strong> Dalam bisnis dan ekonomi, fungsi kuadrat digunakan untuk mencari keuntungan maksimum, biaya produksi minimum, atau menentukan harga jual optimal. Dalam pertanian, bisa digunakan untuk menentukan luas maksimum kebun dengan panjang pagar tertentu.</li>
+            </ul>
+            
+            <div class="example-box">
+                <h5>Contoh Soal Cerita dan Pembahasannya:</h5>
+                <ol>
+                    <li>
+                        <p><strong>Tinggi Maksimum Balon Udara:</strong><br>
+                        Tinggi dari balon udara dalam waktu <span class="math-formula">x</span> dapat dinyatakan dalam bentuk fungsi <span class="math-formula">f(x) = –16x^2 + 112x – 91</span>. Tentukan tinggi maksimum balon udara tersebut (dalam meter)!</p>
+                        <p><strong>Pembahasan:</strong><br>
+                        Karena ditanya tinggi maksimum, berarti kita mencari nilai <span class="math-formula">y</span> pada titik puncak parabola. Dari fungsi <span class="math-formula">f(x) = –16x^2 + 112x – 91</span>, kita punya <span class="math-formula">a = -16</span>, <span class="math-formula">b = 112</span>, dan <span class="math-formula">c = -91</span>.<br>
+                        Karena <span class="math-formula">a = -16</span> (negatif), parabola terbuka ke bawah dan memiliki titik puncak maksimum.<br>
+                        Koordinat <span class="math-formula">x</span> titik puncak (<span class="math-formula">x_p</span>): <span class="math-formula">x_p = \frac{-b}{2a} = \frac{-112}{2(-16)} = \frac{-112}{-32} = 3.5</span>.<br>
+                        Tinggi maksimum (<span class="math-formula">y_p</span>) adalah <span class="math-formula">f(x_p)</span>:<br>
+                        <span class="math-formula">y_p = f(3.5) = –16(3.5)^2 + 112(3.5) – 91</span><br>
+                        <span class="math-formula">y_p = –16(12.25) + 392 – 91</span><br>
+                        <span class="math-formula">y_p = –196 + 392 – 91 = 105</span>.<br>
+                        Jadi, tinggi maksimum balon udara adalah 105 meter.</p>
+                    </li>
+                    <li>
+                        <p><strong>Waktu Kelereng Mencapai Tanah:</strong><br>
+                        Sebuah kelereng dijatuhkan dari atap suatu gedung. Persamaan gerak kelereng tersebut mengikuti persamaan ketinggian <span class="math-formula">h(t) = 3t^2 – 12t + 12</span> dengan <span class="math-formula">t</span> dalam detik dan <span class="math-formula">h</span> dalam meter. Waktu yang diperlukan kelereng untuk mencapai tanah adalah.... (Soal disesuaikan agar mudah difaktorkan)</p>
+                        <p><strong>Pembahasan:</strong><br>
+                        Saat kelereng mencapai tanah, ketinggiannya <span class="math-formula">h(t) = 0</span>.<br>
+                        Maka, <span class="math-formula">3t^2 – 12t + 12 = 0</span>.<br>
+                        Kita bisa sederhanakan dengan membagi semua suku dengan 3: <span class="math-formula">t^2 – 4t + 4 = 0</span>.<br>
+                        Faktorkan: <span class="math-formula">(t-2)(t-2) = 0</span> atau <span class="math-formula">(t-2)^2 = 0</span>.<br>
+                        Maka <span class="math-formula">t-2 = 0 \Rightarrow t = 2</span>.<br>
+                        Jadi, waktu yang diperlukan kelereng untuk menyentuh tanah adalah 2 detik.</p>
+                    </li>
+                    <li>
+                        <p><strong>Luas Kertas:</strong><br>
+                        Sita memiliki selembar kertas yang panjangnya <span class="math-formula">(x + 4)</span> cm dan lebarnya <span class="math-formula">(x – 2)</span> cm. Jika luas kertas tersebut 40 cm$^2$, nilai <span class="math-formula">x</span> adalah....</p>
+                        <p><strong>Pembahasan:</strong><br>
+                        Luas = panjang <span class="math-formula">\times</span> lebar<br>
+                        <span class="math-formula">40 = (x + 4)(x – 2)</span><br>
+                        <span class="math-formula">40 = x^2 – 2x + 4x – 8</span><br>
+                        <span class="math-formula">40 = x^2 + 2x – 8</span><br>
+                        <span class="math-formula">0 = x^2 + 2x – 8 – 40</span><br>
+                        <span class="math-formula">x^2 + 2x – 48 = 0</span><br>
+                        Faktorkan: <span class="math-formula">(x + 8)(x – 6) = 0</span>.<br>
+                        Maka <span class="math-formula">x = -8</span> atau <span class="math-formula">x = 6</span>.<br>
+                        Karena panjang dan lebar tidak mungkin negatif (jika <span class="math-formula">x=-8</span>, maka lebar menjadi <span class="math-formula">-8-2 = -10</span>, tidak mungkin), maka nilai <span class="math-formula">x</span> yang memenuhi adalah <span class="math-formula">x = 6</span>.<br>
+                        Panjangnya jadi <span class="math-formula">6+4=10</span> cm, lebarnya <span class="math-formula">6-2=4</span> cm. Luasnya <span class="math-formula">10 \times 4 = 40</span> cm$^2$. Cocok!</p>
+                    </li>
+                </ol>
+            </div>
+            <p>Memberikan variasi contoh aplikasi dari berbagai bidang seperti fisika, ekonomi, atau geometri akan menunjukkan betapa fleksibel dan bergunanya fungsi kuadrat dalam memecahkan masalah nyata.</p>
+
+            <h3>Rangkuman Bab 2 & Tips Belajar:</h3>
+            <p>Fungsi kuadrat itu seru karena bisa ngegambarin banyak bentuk dan kejadian di sekitar kita. Kuncinya, pahami hubungan antara komponen dalam rumus (nilai <span class="math-formula">a, b, c,</span> dan Diskriminan <span class="math-formula">D</span>) dengan bentuk dan posisi grafiknya. Mengetahui bagaimana perubahan satu koefisien bisa mengubah keseluruhan tampilan parabola adalah pemahaman yang mendalam.</p>
+            <p>Tips: Sering-sering gambar sketsa grafiknya! Nggak perlu super presisi pakai kertas milimeter blok, yang penting kamu tahu arah terbukanya parabola (ke atas atau ke bawah), di mana kira-kira letak titik puncaknya, dan apakah grafiknya memotong sumbu-<span class="math-formula">x</span> serta di mana ia memotong sumbu-<span class="math-formula">y</span>. Kalau ketemu soal cerita, coba bayangin dulu bentuk parabolanya gimana. Itu ngebantu banget buat nentuin apakah yang dicari nilai maksimum, minimum, atau akar-akarnya.</p>
+
+            <h4>Tabel 2: Kamus Parabola: Arti di Balik <span class="math-formula">a, b, c,</span> dan <span class="math-formula">D</span></h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Komponen</th>
+                        <th>Pengaruhnya pada Grafik <span class="math-formula">y = ax^2 + bx + c</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nilai <span class="math-formula">a</span></td>
+                        <td><span class="math-formula">a &gt; 0</span>: Parabola terbuka ke atas (senyum), punya nilai minimum. <br> <span class="math-formula">a &lt; 0</span>: Parabola terbuka ke bawah (cemberut), punya nilai maksimum. <br> <span class="math-formula">|a|</span> besar: parabola kurus/curam. <br> <span class="math-formula">|a|</span> kecil: parabola lebar/landai.</td>
+                    </tr>
+                    <tr>
+                        <td>Nilai <span class="math-formula">b</span></td>
+                        <td>Bersama dengan <span class="math-formula">a</span>, menentukan posisi sumbu simetri (<span class="math-formula">x = -b/2a</span>). <br> Jika <span class="math-formula">a</span> dan <span class="math-formula">b</span> tandanya sama, sumbu simetri di kiri sumbu Y. <br> Jika <span class="math-formula">a</span> dan <span class="math-formula">b</span> beda tanda, sumbu simetri di kanan sumbu Y. <br> Jika <span class="math-formula">b=0</span>, sumbu simetri tepat di sumbu Y.</td>
+                    </tr>
+                    <tr>
+                        <td>Nilai <span class="math-formula">c</span></td>
+                        <td>Titik potong dengan sumbu Y, yaitu di titik <span class="math-formula">(0, c)</span>. <br> <span class="math-formula">c &gt; 0</span>: memotong sumbu Y positif. <br> <span class="math-formula">c = 0</span>: memotong sumbu Y di <span class="math-formula">(0,0)</span>. <br> <span class="math-formula">c &lt; 0</span>: memotong sumbu Y negatif.</td>
+                    </tr>
+                    <tr>
+                        <td>Nilai <span class="math-formula">D = b^2-4ac</span></td>
+                        <td>Menentukan jumlah titik potong dengan sumbu X: <br> <span class="math-formula">D &gt; 0</span>: Memotong sumbu X di dua titik berbeda. <br> <span class="math-formula">D = 0</span>: Menyinggung sumbu X di satu titik. <br> <span class="math-formula">D &lt; 0</span>: Tidak memotong/menyinggung sumbu X. (Jika <span class="math-formula">D&lt;0, a&gt;0</span>: definit positif; Jika <span class="math-formula">D&lt;0, a&lt;0</span>: definit negatif)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Tabel 3: Jurus Menyusun Persamaan Fungsi Kuadrat</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Informasi yang Diketahui</th>
+                        <th>Rumus yang Digunakan</th>
+                        <th>Catatan Penting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Titik Puncak <span class="math-formula">(x_p, y_p)</span> dan 1 Titik Lain <span class="math-formula">(x,y)</span></td>
+                        <td><span class="math-formula">y = a(x – x_p)^2 + y_p</span></td>
+                        <td>Gunakan titik lain untuk mencari nilai <span class="math-formula">a</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>2 Titik Potong Sumbu X <span class="math-formula">(x_1, 0), (x_2, 0)</span> dan 1 Titik Lain <span class="math-formula">(x,y)</span></td>
+                        <td><span class="math-formula">y = a(x – x_1)(x – x_2)</span></td>
+                        <td>Gunakan titik lain untuk mencari nilai <span class="math-formula">a</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>3 Titik Sembarang <span class="math-formula">(x_1, y_1), (x_2, y_2), (x_3, y_3)</span></td>
+                        <td><span class="math-formula">y = ax^2 + bx + c</span></td>
+                        <td>Substitusikan ketiga titik, lalu selesaikan SPLTV untuk <span class="math-formula">a, b, c</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>Menyinggung sumbu X di <span class="math-formula">(p,0)</span> dan 1 Titik Lain</td>
+                        <td><span class="math-formula">y = a(x-p)^2</span></td>
+                        <td>Gunakan titik lain untuk mencari nilai <span class="math-formula">a</span>. Ini kasus khusus dari titik puncak di sumbu X.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Tabel-tabel ini diharapkan bisa menjadi contekan cepat saat sedang belajar atau mengerjakan soal.</p>
+        </section>
+
+        <!-- Section: Statistika -->
+        <section id="statistika" class="content-section space-y-8 prose">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-teal-800">Bab 3: Statistika</h2>
+                <p class="mt-2 text-lg text-gray-600">Ubah data mentah menjadi informasi bermakna. Jadilah seorang detektif data!</p>
+            </div>
+            <p>Sobat Pintar, tiap hari kita dijejali banyak banget informasi dan data. Mulai dari skor pertandingan bola favoritmu, hasil survei jajak pendapat pemilu, tinggi badan teman-teman sekelas, sampai tren video apa yang lagi viral di media sosial. Nah, statistika ini adalah ilmu yang super keren karena bantu kita buat 'ngobrol' sama semua data itu! Dengan statistika, data yang tadinya cuma angka-angka acak bisa kita sulap jadi informasi yang bermakna, bisa cerita banyak hal ke kita, dan bahkan bantu kita ambil keputusan penting. Di bab ini, kita bakal belajar cara ngumpulin data, nampilinnya biar cakep dan gampang dibaca, sampai cara ngartiin data itu.</p>
+
+            <h3>3.1. Statistika Itu Apa Sih? Kenapa Penting?</h3>
+            <p>Secara sederhana, statistika itu cabang ilmu matematika yang fokusnya ke cara-cara:</p>
+            <ol>
+                <li><strong>Merancang</strong> penelitian atau pengumpulan data.</li>
+                <li><strong>Mengumpulkan</strong> data (misalnya lewat survei, observasi, atau eksperimen).</li>
+                <li><strong>Mengolah</strong> atau mengorganisasi data biar rapi.</li>
+                <li><strong>Menyajikan</strong> data dalam bentuk yang mudah dipahami (kayak tabel atau grafik).</li>
+                <li><strong>Menganalisis</strong> data buat nemuin pola atau informasi penting.</li>
+                <li><strong>Menginterpretasikan</strong> hasil analisis dan <strong>menarik kesimpulan</strong> yang valid dari data tersebut.</li>
+            </ol>
+            <p>Jadi, intinya gimana caranya biar data itu 'bicara' dan ngasih kita informasi yang berguna buat ngambil keputusan atau sekadar ngertiin suatu fenomena.</p>
+            <div class="analogy">
+                <p>Anggap aja kamu itu seorang <strong>detektif data</strong>. Ada banyak petunjuk (data) yang bertebaran di tempat kejadian perkara. Tugasmu sebagai detektif adalah ngumpulin semua petunjuk itu, ngatur biar rapi (misalnya diurutin atau dikelompokkin), terus kamu analisis polanya buat mecahin sebuah kasus (misalnya, siapa pelakunya) atau ngambil keputusan (misalnya, strategi apa yang harus diambil selanjutnya). Seru, kan?</p>
+            </div>
+            <p>Kenapa statistika itu penting? Bayangin aja kalau nggak ada statistika! Kita bakal bingung baca hasil survei tentang apa pun, pemerintah bakal susah ngambil kebijakan yang tepat sasaran (misalnya, berapa banyak bantuan sosial yang harus disalurkan dan ke mana), perusahaan nggak bisa tahu produk apa yang paling laku, bahkan klub bola favoritmu nggak bisa analisis performa pemainnya buat nentuin strategi pertandingan berikutnya! Jadi, statistika itu ada di mana-mana dan bantu kita bikin keputusan yang lebih baik berdasarkan fakta, bukan cuma kira-kira.</p>
+
+            <h3>3.2. Menyajikan Data Biar Nggak Bingung: Dari Tabel Sampai Grafik Keren</h3>
+            <p>Data yang mentah itu kayak bahan masakan yang masih berantakan di dapur, bikin pusing lihatnya dan susah mau diapain. Makanya, kita perlu 'masak' atau sajikan data itu biar enak dilihat, gampang dimengerti, dan siap dianalisis lebih lanjut. Ada banyak cara buat nyajiin data, mulai dari yang paling simpel sampai yang paling canggih.</p>
+            
+            <h4>Tabel Distribusi Frekuensi:</h4>
+            <p>Kalau datanya banyak banget, misalnya nilai ulangan Matematika satu angkatan sekolah (ratusan siswa!), capek kan kalau harus nulis satu-satu? Nah, tabel distribusi frekuensi ini cara buat ngerangkum data jadi kelompok-kelompok (disebut kelas atau interval) biar lebih ringkas dan informatif. Setiap kelas interval akan punya frekuensi, yaitu banyaknya data yang masuk ke dalam interval tersebut.</p>
+            <div class="example-box">
+                <h5>Contoh sederhana:</h5>
+                <p>Misal data nilai 20 siswa: 75, 80, 65, 90, 70, 75, 85, 60, 95, 70, 80, 85, 75, 65, 90, 70, 80, 75, 85, 60.<br>
+                Kita bisa kelompokkan jadi interval nilai:<br>
+                60-69: ada 4 siswa<br>
+                70-79: ada 8 siswa<br>
+                80-89: ada 6 siswa<br>
+                90-99: ada 2 siswa<br>
+                Ini jadi lebih ringkas daripada lihat 20 angka satu per satu.</p>
+            </div>
+
+            <h4>Diagram Batang, Garis, dan Lingkaran:</h4>
+            <p>Ini adalah cara-cara paling umum buat nampilin data secara visual, biar lebih menarik dan pesannya cepat sampai.</p>
+            <ul>
+                <li><strong>Diagram Batang:</strong> Cocok banget buat <strong>membandingkan jumlah atau nilai antar kategori yang berbeda</strong> atau untuk menunjukkan perkembangan nilai suatu objek dalam kurun waktu tertentu. Misalnya, membandingkan jumlah siswa laki-laki dan perempuan di tiap kelas, jumlah penjualan produk A, B, dan C, atau hasil panen padi dari tahun ke tahun. Batangnya bisa digambar tegak (vertikal) atau mendatar (horizontal), dan yang penting, antar batang biasanya diberi jarak (tidak berimpitan) untuk menunjukkan kategori yang terpisah.
+                    <div class="analogy">
+                        <p>Diagram batang itu kayak <strong>papan skor digital</strong> di pertandingan basket, di mana tinggi batang menunjukkan skor tiap tim. Atau kayak <strong>tumpukan buku</strong> yang berbeda-beda tingginya, menunjukkan mana kategori yang punya 'isi' lebih banyak.</p>
+                    </div>
+                </li>
+                <li><strong>Diagram Garis:</strong> Paling pas buat nunjukin <strong>tren atau perubahan data secara berkelanjutan dari waktu ke waktu</strong>. Misalnya, grafik suhu udara harian selama seminggu, perkembangan berat badan bayi tiap bulan, atau fluktuasi harga saham. Titik-titik data dihubungkan dengan garis lurus, sehingga kita bisa lihat polanya naik, turun, atau stabil.
+                    <div class="analogy">
+                        <p>Diagram garis itu kayak <strong>rekaman detak jantung</strong> di monitor rumah sakit, yang naik turun menunjukkan perubahan. Atau kayak <strong>rute pendakian gunung</strong> di peta, yang menunjukkan ketinggian di setiap titik waktu.</p>
+                    </div>
+                </li>
+                <li><strong>Diagram Lingkaran (Pie Chart):</strong> Ini juaranya kalau mau nunjukin <strong>proporsi atau persentase masing-masing bagian data terhadap keseluruhan</strong>. Misalnya, persentase jenis musik favorit siswa di kelas (pop, rock, dangdut, dll.), komposisi pengeluaran bulanan keluarga (makan, transportasi, pendidikan, dll.), atau pangsa pasar berbagai merek smartphone. Satu lingkaran penuh itu mewakili 100% atau 360 derajat. Besar tiap juring (potongan pizza) dalam lingkaran menunjukkan seberapa besar kontribusi kategori tersebut.
+                    <div class="analogy">
+                        <p>Diagram lingkaran itu persis kayak <strong>pizza yang sudah dipotong-potong</strong>. Besar tiap potongan pizza menunjukkan seberapa besar 'porsi' kategori itu dari keseluruhan pizza.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <h4>Histogram, Poligon Frekuensi, dan Ogive (untuk Data Berkelompok):</h4>
+            <p>Ketiga jenis grafik ini biasanya digunakan untuk data yang sudah dikelompokkan dalam tabel distribusi frekuensi (data berkelompok).</p>
+            <ul>
+                <li><strong>Histogram:</strong> Mirip diagram batang, tapi ada beda penting: batang-batangnya <strong>nempel atau berimpitan</strong> satu sama lain. Ini karena histogram digunakan untuk data kuantitatif yang kontinu atau dikelompokkan dalam interval yang bersambung. Sumbu datar pada histogram biasanya diisi dengan tepi kelas atau nilai tengah kelas, sedangkan sumbu tegak menunjukkan frekuensi. Lebar setiap batang mewakili panjang interval kelas, dan tingginya mewakili frekuensi kelas tersebut.
+                <p>Perbedaan utama dengan diagram batang adalah diagram batang digunakan untuk data kualitatif atau data kuantitatif diskrit dengan kategori yang terpisah, sehingga batangnya diberi jarak. Sedangkan histogram untuk data kuantitatif kontinu atau yang dikelompokkan, sehingga batangnya rapat menunjukkan kesinambungan.</p></li>
+                <li><strong>Poligon Frekuensi:</strong> Kalau kita ambil titik tengah dari sisi atas setiap batang pada histogram, lalu titik-titik tengah itu kita hubungkan dengan garis lurus, jadilah poligon frekuensi. Bentuknya jadi kayak grafik garis, tapi khusus untuk data berkelompok yang sudah disajikan dalam histogram. Biasanya, ujung kiri dan kanan poligon dihubungkan ke sumbu datar pada setengah interval kelas sebelum kelas pertama dan sesudah kelas terakhir agar membentuk poligon tertutup.</li>
+                <li><strong>Ogive (Grafik Frekuensi Kumulatif):</strong> Ogive adalah grafik yang menunjukkan frekuensi kumulatif dari data berkelompok. Ada dua jenis ogive:
+                    <ul>
+                        <li><strong>Ogive Positif:</strong> Dibuat dari tabel distribusi frekuensi kumulatif "kurang dari". Grafiknya biasanya naik dari kiri bawah ke kanan atas. Sumbu datarnya adalah tepi atas kelas, sumbu tegaknya frekuensi kumulatif "kurang dari".</li>
+                        <li><strong>Ogive Negatif:</strong> Dibuat dari tabel distribusi frekuensi kumulatif "lebih dari". Grafiknya biasanya turun dari kiri atas ke kanan bawah. Sumbu datarnya adalah tepi bawah kelas, sumbu tegaknya frekuensi kumulatif "lebih dari".</li>
+                    </ul>
+                    Perpotongan antara ogive positif dan ogive negatif akan menunjukkan letak median data.
+                </li>
+            </ul>
+            <p>Memilih jenis diagram yang tepat itu penting agar pesan dari data bisa tersampaikan dengan efektif. Jangan sampai salah pilih 'baju' buat data kita, nanti malah jadi susah dimengerti!</p>
+
+            <h3>3.3. Mencari "Wakil" Data: Ukuran Pemusatan (Mean, Median, Modus)</h3>
+            <p>Dari segunung data, kadang kita butuh satu atau beberapa angka yang bisa 'mewakili' keseluruhan data itu secara ringkas. Angka-angka ini disebut ukuran pemusatan data, karena nilainya cenderung berada di sekitar pusat sebaran data. Tiga ukuran pemusatan yang paling populer adalah mean, median, dan modus.</p>
+            
+            <h4>Mean (Rata-rata Hitung):</h4>
+            <p>Ini yang paling sering kamu dengar dan pakai, misalnya buat hitung nilai rata-rata rapor. Mean adalah jumlah semua nilai data dibagi dengan banyaknya data.</p>
+            <div class="analogy">
+                <p>Kayak kamu punya sekantong permen yang mau dibagi rata ke semua temanmu. Jumlah permen yang didapat tiap teman itulah mean-nya. Atau, kalau kamu punya beberapa nilai ulangan, nilai rata-ratanya adalah representasi umum dari hasil belajarmu.</p>
+            </div>
+            <p><strong>Rumus Data Tunggal:</strong> Jika ada <span class="math-formula">n</span> data yaitu <span class="math-formula">x_1, x_2, \dots, x_n</span>, maka mean (<span class="math-formula">\bar{x}</span>) adalah: <span class="math-formula">\bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n} = \frac{\sum x_i}{n}</span>.</p>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>Nilai ulangan Budi: 7, 8, 6, 9, 7.<br>
+                <span class="math-formula">\bar{x} = \frac{7+8+6+9+7}{5} = \frac{37}{5} = 7.4</span>. Jadi, nilai rata-rata Budi adalah 7.4.</p>
+            </div>
+            <p><strong>Rumus Data Berkelompok:</strong> Untuk data yang sudah dikelompokkan dalam tabel distribusi frekuensi, kita pakai nilai tengah (<span class="math-formula">x_i</span>) dari tiap kelas interval dan frekuensinya (<span class="math-formula">f_i</span>). <span class="math-formula">\bar{x} = \frac{\sum (f_i \cdot x_i)}{\sum f_i}</span>.</p>
+
+            <h4>Median (Nilai Tengah):</h4>
+            <p>Median adalah nilai yang posisinya pas di tengah-tengah setelah semua data diurutkan dari yang terkecil sampai terbesar. Median ini nggak terpengaruh sama nilai-nilai ekstrem (pencilan) dalam data, jadi kadang lebih 'adil' daripada mean.</p>
+            <div class="analogy">
+                <p>Kalau kamu dan teman-temanmu baris berdasar tinggi badan dari yang paling pendek ke paling tinggi, median itu adalah tinggi badan orang yang pas berdiri di tengah barisan. Kalau jumlah orangnya genap, mediannya adalah rata-rata tinggi dua orang yang ada di tengah.</p>
+            </div>
+            <p><strong>Data Tunggal:</strong></p>
+            <ol>
+                <li>Urutkan dulu semua datanya.</li>
+                <li>Jika banyaknya data (<span class="math-formula">n</span>) <strong>ganjil</strong>, median adalah data yang ke-<span class="math-formula">(\frac{n+1}{2})</span>.</li>
+                <li>Jika banyaknya data (<span class="math-formula">n</span>) <strong>genap</strong>, median adalah rata-rata dari data yang ke-<span class="math-formula">(\frac{n}{2})</span> dan data yang ke-<span class="math-formula">(\frac{n}{2} + 1)</span>.</li>
+            </ol>
+            <div class="example-box">
+                <h5>Contoh (n ganjil):</h5>
+                <p>Data: 3, 5, 2, 8, 6. Urutkan: 2, 3, <strong>5</strong>, 6, 8. Median = 5.</p>
+                <h5>Contoh (n genap):</h5>
+                <p>Data: 3, 5, 2, 8, 6, 9. Urutkan: 2, 3, <strong>5, 6</strong>, 8, 9. Median = <span class="math-formula">\frac{5+6}{2} = 5.5</span>.</p>
+            </div>
+            <p><strong>Data Berkelompok:</strong> Untuk data berkelompok, kita cari dulu kelas median (kelas di mana data ke-<span class="math-formula">(N/2)</span> berada, dengan <span class="math-formula">N</span> total frekuensi). Rumusnya: <span class="math-formula">Me = Tb + p \left( \frac{\frac{1}{2}N - F}{f} \right)</span>.<br>
+            Dimana: <span class="math-formula">Tb</span> = Tepi bawah kelas median, <span class="math-formula">p</span> = Panjang kelas interval, <span class="math-formula">N</span> = Jumlah seluruh frekuensi, <span class="math-formula">F</span> = Frekuensi kumulatif sebelum kelas median, <span class="math-formula">f</span> = Frekuensi kelas median.</p>
+
+            <h4>Modus (Nilai Paling Sering Muncul):</h4>
+            <p>Modus adalah nilai data yang frekuensinya paling tinggi, alias yang paling sering nongol di antara kumpulan data. Satu set data bisa nggak punya modus (kalau semua nilai frekuensinya sama), punya satu modus (unimodal), dua modus (bimodal), atau lebih (multimodal).</p>
+            <div class="analogy">
+                <p>Kayak <strong>lagu yang lagi viral</strong> di TikTok, atau <strong>model baju yang lagi tren</strong> di kalangan anak muda. Itu adalah 'modus' di dunia fashion atau musik saat itu!</p>
+            </div>
+            <p><strong>Data Tunggal:</strong> Tinggal cari aja nilai mana yang paling banyak muncul.</p>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>Data: 7, 8, 6, 9, 7, 5, 7. Modusnya adalah 7 (muncul 3 kali).</p>
+            </div>
+            <p><strong>Data Berkelompok:</strong> Cari dulu kelas modus (kelas dengan frekuensi tertinggi). Rumusnya: <span class="math-formula">Mo = Tb + p \left( \frac{d_1}{d_1 + d_2} \right)</span>.<br>
+            Dimana: <span class="math-formula">Tb</span> = Tepi bawah kelas modus, <span class="math-formula">p</span> = Panjang kelas interval, <span class="math-formula">d_1</span> = Selisih frekuensi kelas modus dengan frekuensi kelas sebelumnya, <span class="math-formula">d_2</span> = Selisih frekuensi kelas modus dengan frekuensi kelas sesudahnya.</p>
+            <p>Memahami kapan menggunakan mean, median, atau modus tergantung pada jenis data dan apa yang ingin kita ketahui. Mean sensitif terhadap nilai ekstrem, median lebih stabil, dan modus menunjukkan nilai yang paling tipikal.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                 <div class="bg-white p-6 rounded-xl shadow-lg interactive-card">
+                    <h3 class="text-xl font-semibold mb-4 text-teal-700">Kalkulator Statistik</h3>
+                     <p class="text-gray-600 mb-4 text-base">Masukkan serangkaian data (pisahkan dengan koma) untuk menghitung ukuran pemusatan dan penyebarannya. Bandingkan hasilnya dengan perhitungan manualmu!</p>
+                    <textarea id="stat-data" class="w-full p-2 border rounded" rows="3" placeholder="Contoh: 75, 80, 65, 90, 70, 75, 85, 60">75, 80, 65, 90, 70, 75, 85, 60, 95, 70, 80, 85, 75, 65, 90, 70, 80, 75, 85, 60</textarea>
+                    <button id="calculate-stat" class="w-full btn-primary font-bold py-2 px-4 rounded-lg mt-2">Hitung!</button>
+                    <div id="stat-results" class="mt-4 p-4 bg-teal-50 rounded-lg text-sm hidden"></div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg interactive-card">
+                    <h3 class="text-xl font-semibold mb-4 text-teal-700">Visualisasi Data Nilai Siswa</h3>
+                    <p class="text-gray-600 mb-4 text-base">Grafik batang di bawah ini menunjukkan distribusi nilai siswa berdasarkan data yang Anda masukkan. Arahkan kursor ke batang untuk detail. Ini adalah contoh Histogram sederhana.</p>
+                     <div class="chart-container">
+                        <canvas id="statChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h3>3.4. Seberapa Menyebar Sih Datanya? Ukuran Penyebaran</h3>
+            <p>Ukuran pemusatan (mean, median, modus) ngasih tahu kita di mana 'pusat' data. Tapi, itu aja nggak cukup buat ngasih gambaran lengkap. Kita juga perlu tahu seberapa 'menyebar' atau 'bervariasi' nilai-nilai data itu dari pusatnya. Inilah gunanya ukuran penyebaran data. Ukuran ini membantu memahami sejauh mana suatu nilai menyebar dari nilai tengahnya; semakin kecil ukurannya, berarti data semakin homogen atau terkonsentrasi di sekitar pusatnya.</p>
+
+            <h4>Jangkauan (Range):</h4>
+            <p>Ini ukuran penyebaran yang paling simpel. Jangkauan adalah selisih antara nilai data terbesar (<span class="math-formula">X_{maks}</span>) dengan nilai data terkecil (<span class="math-formula">X_{min}</span>) dalam satu set data.<br>
+            Rumus: <span class="math-formula">J = X_{maks} - X_{min}</span>.</p>
+            <div class="analogy">
+                <p>Kayak <strong>rentang usia siswa termuda dan tertua</strong> di kelasmu. Selisihnya itu jangkauannya. Atau, kalau kamu lihat suhu harian, jangkauan suhu adalah selisih suhu tertinggi dan terendah hari itu.</p>
+            </div>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>Data nilai: 50, 65, 70, 85, 90. Jangkauan = <span class="math-formula">90 - 50 = 40</span>.</p>
+            </div>
+            <p>Meskipun mudah dihitung, jangkauan sangat dipengaruhi oleh nilai ekstrem (pencilan) dan kurang bisa menggambarkan sebaran data secara keseluruhan jika ada pencilan.</p>
+
+            <h4>Kuartil (<span class="math-formula">Q_1, Q_2, Q_3</span>) dan Jangkauan Antarkuartil (Interquartile Range/IQR):</h4>
+            <p>Kuartil adalah nilai-nilai yang membagi data yang sudah diurutkan menjadi empat bagian yang sama besar.</p>
+            <ul>
+                <li><span class="math-formula">Q_1</span> (Kuartil Bawah): Nilai yang membatasi 25% data terbawah.</li>
+                <li><span class="math-formula">Q_2</span> (Kuartil Tengah): Sama dengan Median, membagi data jadi dua bagian sama besar (50% di bawah, 50% di atas).</li>
+                <li><span class="math-formula">Q_3</span> (Kuartil Atas): Nilai yang membatasi 75% data terbawah (atau 25% data teratas).</li>
+            </ul>
+            <p><strong>Jangkauan Antarkuartil (IQR)</strong> adalah selisih antara kuartil atas dan kuartil bawah: <span class="math-formula">IQR = Q_3 - Q_1</span>. IQR ini ngasih tahu seberapa menyebar 50% data yang ada di tengah-tengah sebaran, dan karena nggak pakai nilai ekstrem, IQR lebih tahan terhadap pencilan dibandingkan jangkauan biasa.<br>
+            <strong>Simpangan Kuartil (Deviasi Kuartil / <span class="math-formula">Q_d</span>)</strong> adalah setengah dari jangkauan antarkuartil: <span class="math-formula">Q_d = \frac{1}{2} (Q_3 - Q_1)</span>.</p>
+            <div class="analogy">
+                <p>Bayangin data itu sepotong kue panjang yang sudah diurutkan. Kuartil itu kayak <strong>tiga pisau yang memotong kue jadi empat potong sama besar</strong>. <span class="math-formula">Q_1</span> itu potongan pertama, <span class="math-formula">Q_2</span> (median) potongan kedua, <span class="math-formula">Q_3</span> potongan ketiga. Jangkauan antarkuartil itu adalah 'lebar' dari dua potong kue yang ada di tengah (antara <span class="math-formula">Q_1</span> dan <span class="math-formula">Q_3</span>).</p>
+            </div>
+            <p>Untuk data berkelompok, rumus mencari <span class="math-formula">Q_1</span> dan <span class="math-formula">Q_3</span> mirip dengan rumus median data berkelompok.</p>
+
+            <h4>Varian (Ragam) dan Simpangan Baku (Standar Deviasi):</h4>
+            <p>Dua sejoli ini adalah ukuran penyebaran yang paling umum digunakan. Keduanya mengukur seberapa jauh sih rata-rata tiap data 'menyimpang' atau 'berjarak' dari mean (rata-rata hitung) data tersebut. Makin kecil nilai varian atau simpangan bakunya, berarti data makin 'kompak', 'seragam', atau 'terpusat' di sekitar mean-nya. Sebaliknya, makin besar nilainya, data makin menyebar atau bervariasi.</p>
+            <ul>
+                <li><strong>Varian (dilambangkan <span class="math-formula">s^2</span> untuk sampel, <span class="math-formula">\sigma^2</span> untuk populasi):</strong> Adalah rata-rata dari kuadrat selisih setiap data dengan mean-nya. Karena selisihnya dikuadratkan, satuannya jadi kuadrat dari satuan data asli (misal, jika data dalam cm, varian dalam cm$^2$).</li>
+                <li><strong>Simpangan Baku (dilambangkan <span class="math-formula">s</span> untuk sampel, <span class="math-formula">\sigma</span> untuk populasi):</strong> Adalah akar kuadrat positif dari varian. Ini yang lebih sering dipakai dan lebih mudah diinterpretasikan karena satuannya kembali sama dengan satuan data aslinya.</li>
+            </ul>
+            <div class="analogy">
+                <p>Bayangin kamu dan teman-temanmu lagi <strong>baris berbanjar menghadap ke depan</strong>. Mean itu bisa diibaratkan sebagai posisi 'tengah' atau 'ideal' dari barisan itu. Simpangan baku itu ngukur rata-rata seberapa jauh tiap orang 'geser' atau 'menyimpang' dari posisi tengah ideal itu. Kalau simpangan bakunya kecil, berarti barisannya rapi dan semua orang dekat dengan posisi tengah. Kalau simpangan bakunya besar, barisannya lebih 'berantakan' atau menyebar.</p>
+            </div>
+            <p><strong>Rumus Data Tunggal:</strong><br>
+            Varian (<span class="math-formula">s^2</span>) = <span class="math-formula">\frac{\sum (x_i - \bar{x})^2}{n}</span> (untuk populasi) atau <span class="math-formula">\frac{\sum (x_i - \bar{x})^2}{n-1}</span> (untuk sampel, lebih sering dipakai).<br>
+            Simpangan Baku (<span class="math-formula">s</span>) = <span class="math-formula">\sqrt{s^2}</span>.</p>
+            <div class="example-box">
+                <h5>Contoh (data tunggal):</h5>
+                <p>Data: 7, 5, 4, 7, 3, 6, 4, 4. (<span class="math-formula">n=8</span>)<br>
+                <span class="math-formula">\bar{x} = (7+5+4+7+3+6+4+4)/8 = 40/8 = 5</span>.<br>
+                <span class="math-formula">\sum (x_i - \bar{x})^2 = (7-5)^2 + (5-5)^2 + (4-5)^2 + (7-5)^2 + (3-5)^2 + (6-5)^2 + (4-5)^2 + (4-5)^2</span><br>
+                <span class="math-formula">= 2^2 + 0^2 + (-1)^2 + 2^2 + (-2)^2 + 1^2 + (-1)^2 + (-1)^2</span><br>
+                <span class="math-formula">= 4 + 0 + 1 + 4 + 4 + 1 + 1 + 1 = 16</span>.<br>
+                Varian (<span class="math-formula">s^2</span>) = <span class="math-formula">16/8 = 2</span> (jika dianggap populasi).<br>
+                Simpangan Baku (<span class="math-formula">s</span>) = <span class="math-formula">\sqrt{2} \approx 1.414</span>.</p>
+            </div>
+            <p><strong>Rumus Data Berkelompok:</strong><br>
+            Varian (<span class="math-formula">s^2</span>) = <span class="math-formula">\frac{\sum f_i (x_i - \bar{x})^2}{\sum f_i}</span><br>
+            Simpangan Baku (<span class="math-formula">s</span>) = <span class="math-formula">\sqrt{s^2}</span>.<br>
+            Dimana <span class="math-formula">f_i</span> adalah frekuensi kelas ke-<span class="math-formula">i</span>, dan <span class="math-formula">x_i</span> adalah nilai tengah kelas ke-<span class="math-formula">i</span>.</p>
+            <p>Ukuran penyebaran ini sangat penting, misalnya dalam kontrol kualitas di pabrik, simpangan baku yang kecil menunjukkan produk yang dihasilkan seragam. Dalam keuangan, simpangan baku bisa mengukur risiko investasi.</p>
+
+            <h3>Rangkuman Bab 3 & Tips Belajar:</h3>
+            <p>Statistika itu kayak punya kacamata khusus buat lihat dunia data. Dengan penyajian yang pas (tabel atau grafik yang sesuai) dan ukuran yang tepat (pemusatan dan penyebaran), kita bisa ngerti cerita di balik angka-angka dan nggak gampang terkecoh sama data mentah.</p>
+            <p>Tips: Jangan cuma hafal rumus! Coba pahami 'kenapa' kita pakai mean, kapan lebih baik pakai median, atau apa artinya kalau simpangan bakunya besar. Konteks itu penting banget dalam statistika. Buat data berkelompok, ketelitian dalam menghitung nilai tengah kelas, frekuensi kumulatif, dan menggunakan rumus yang tepat itu kunci biar hasilnya akurat.</p>
+
+            <h4>Tabel 4: Pilih Senjata yang Tepat: Kapan Pakai Diagram Apa?</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jenis Diagram</th>
+                        <th>Kapan Cocok Digunakan</th>
+                        <th>Contoh Kasus Sederhana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Diagram Batang</strong></td>
+                        <td>Membandingkan jumlah/nilai antar kategori data diskrit. Menunjukkan perkembangan waktu.</td>
+                        <td>Jumlah siswa per ekskul, hasil panen per tahun.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diagram Garis</strong></td>
+                        <td>Menunjukkan tren atau perubahan data kontinu dari waktu ke waktu.</td>
+                        <td>Suhu harian selama seminggu, pertumbuhan tinggi tanaman per bulan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diagram Lingkaran</strong></td>
+                        <td>Menunjukkan proporsi atau persentase tiap bagian terhadap keseluruhan.</td>
+                        <td>Persentase makanan favorit siswa, komposisi anggaran belanja.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Histogram</strong></td>
+                        <td>Menyajikan distribusi frekuensi data kuantitatif berkelompok (batang berimpit).</td>
+                        <td>Distribusi nilai ujian siswa dalam interval, sebaran usia penduduk dalam kelompok usia.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Poligon Frekuensi</strong></td>
+                        <td>Mirip histogram, menunjukkan bentuk distribusi data berkelompok dengan garis.</td>
+                        <td>Alternatif visual untuk histogram, menyoroti puncak distribusi.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ogive</strong></td>
+                        <td>Menunjukkan frekuensi kumulatif ("kurang dari" atau "lebih dari") data berkelompok.</td>
+                        <td>Melihat berapa banyak data yang berada di bawah atau di atas nilai tertentu.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Tabel 5: Rumus Sakti Ukuran Pemusatan Data</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ukuran</th>
+                        <th>Rumus Data Tunggal</th>
+                        <th>Rumus Data Berkelompok</th>
+                        <th>Catatan Penting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Mean</strong> (<span class="math-formula">\bar{x}</span>)</td>
+                        <td><span class="math-formula">\frac{\sum x_i}{n}</span></td>
+                        <td><span class="math-formula">\frac{\sum (f_i \cdot x_i)}{\sum f_i}</span></td>
+                        <td>Peka terhadap nilai ekstrem.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Median</strong> (Me)</td>
+                        <td>Data ke-<span class="math-formula">(\frac{n+1}{2})</span> (n ganjil); <br> <span class="math-formula">\frac{1}{2}(\text{data ke-}\frac{n}{2} + \text{data ke-}(\frac{n}{2}+1))</span> (n genap)</td>
+                        <td><span class="math-formula">Tb + p \left( \frac{\frac{1}{2}N - F}{f} \right)</span></td>
+                        <td>Tidak terpengaruh nilai ekstrem, baik untuk data miring.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Modus</strong> (Mo)</td>
+                        <td>Nilai yang paling sering muncul.</td>
+                        <td><span class="math-formula">Tb + p \left( \frac{d_1}{d_1 + d_2} \right)</span></td>
+                        <td>Bisa ada lebih dari satu modus atau tidak ada modus. Cocok untuk data kualitatif & kuantitatif.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Tabel 6: Rumus Sakti Ukuran Penyebaran Data</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ukuran</th>
+                        <th>Rumus Data Tunggal</th>
+                        <th>Rumus Data Berkelompok</th>
+                        <th>Catatan Penting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Jangkauan (Range)</strong></td>
+                        <td><span class="math-formula">X_{maks} - X_{min}</span></td>
+                        <td>Tepi atas kelas tertinggi - Tepi bawah kelas terendah</td>
+                        <td>Mudah dihitung, tapi sangat dipengaruhi nilai ekstrem.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kuartil (<span class="math-formula">Q_1, Q_3</span>)</strong></td>
+                        <td>Tentukan posisi setelah data diurutkan.</td>
+                        <td>Mirip rumus Median, ganti <span class="math-formula">\frac{1}{2}N</span> dengan <span class="math-formula">\frac{1}{4}N</span> (untuk <span class="math-formula">Q_1</span>) atau <span class="math-formula">\frac{3}{4}N</span> (untuk <span class="math-formula">Q_3</span>).</td>
+                        <td>Membagi data menjadi empat bagian.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jangkauan Antarkuartil (IQR)</strong></td>
+                        <td><span class="math-formula">Q_3 - Q_1</span></td>
+                        <td><span class="math-formula">Q_3 - Q_1</span></td>
+                        <td>Mengukur sebaran 50% data tengah, lebih tahan pencilan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Simpangan Kuartil (<span class="math-formula">Q_d</span>)</strong></td>
+                        <td><span class="math-formula">\frac{1}{2} (Q_3 - Q_1)</span></td>
+                        <td><span class="math-formula">\frac{1}{2} (Q_3 - Q_1)</span></td>
+                        <td>Setengah dari IQR.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Varian (<span class="math-formula">s^2</span> atau <span class="math-formula">\sigma^2</span>)</strong></td>
+                        <td><span class="math-formula">\frac{\sum (x_i - \bar{x})^2}{n \text{ atau } n-1}</span></td>
+                        <td><span class="math-formula">\frac{\sum f_i (x_i - \bar{x})^2}{\sum f_i}</span></td>
+                        <td>Mengukur rata-rata kuadrat simpangan dari mean. Satuannya kuadrat dari data asli.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Simpangan Baku (<span class="math-formula">s</span> atau <span class="math-formula">\sigma</span>)</strong></td>
+                        <td><span class="math-formula">\sqrt{\text{Varian}}</span></td>
+                        <td><span class="math-formula">\sqrt{\text{Varian}}</span></td>
+                        <td>Akar dari varian. Ukuran sebaran paling umum, satuan sama dengan data asli. Semakin kecil, data semakin homogen.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Section: Peluang -->
+        <section id="peluang" class="content-section space-y-8 prose">
+             <div class="text-center">
+                <h2 class="text-3xl font-bold text-teal-800">Bab 4: Peluang</h2>
+                 <p class="mt-2 text-lg text-gray-600">Belajar menebak kemungkinan secara ilmiah, dari permainan hingga perkiraan cuaca.</p>
+            </div>
+            <p>Sobat Pintar, pernah nggak sih kamu mikir, "Besok hujan nggak ya?" atau "Kira-kira tim bola jagoanku menang nggak ya di pertandingan nanti?" Atau pas main ular tangga, "Duh, semoga dapat angka 6 biar cepat sampai finis!" Nah, kegiatan 'menebak-nebak' atau memperkirakan kemungkinan ini ada ilmunya, lho, namanya <strong>Peluang</strong> atau Probabilitas! Di bab ini, kita bakal belajar gimana caranya ngitung seberapa besar kemungkinan sesuatu terjadi, biar tebakan kita makin jitu dan keputusan kita makin mantap. Konsep peluang ini nggak cuma buat main-main, tapi juga dipakai di banyak bidang serius seperti asuransi, perkiraan cuaca, sampai analisis pasar saham.</p>
+
+            <h3>4.1. Peluang Itu Apa? Dari Koin Sampai Dadu (Konsep Dasar)</h3>
+            <p>Peluang (atau probabilitas) itu adalah cara untuk mengukur atau menyatakan seberapa besar kemungkinan suatu kejadian atau peristiwa akan muncul atau terjadi dari serangkaian kemungkinan yang ada. Nilai peluang suatu kejadian itu selalu berada di antara 0 dan 1 (inklusif).</p>
+            <ul>
+                <li>Jika peluangnya <strong>0</strong>, artinya kejadian itu <strong>mustahil</strong> terjadi (misalnya, matahari terbit dari barat).</li>
+                <li>Jika peluangnya <strong>1</strong>, artinya kejadian itu <strong>pasti</strong> terjadi (misalnya, setelah hari Rabu pasti hari Kamis).</li>
+                <li>Semakin dekat nilai peluang ke 1, semakin besar kemungkinan kejadian itu terjadi. Sebaliknya, semakin dekat ke 0, semakin kecil kemungkinannya.</li>
+            </ul>
+            <p>Untuk ngertiin peluang, ada beberapa istilah dasar yang wajib kamu tahu:</p>
+            <ul>
+                <li><strong>Percobaan (Experiment):</strong> Setiap proses yang menghasilkan data atau pengamatan. Contoh: melempar koin, melempar dadu, mengambil kartu dari tumpukan.</li>
+                <li><strong>Ruang Sampel (S):</strong> Ini adalah himpunan atau kumpulan <strong>semua hasil yang mungkin</strong> dari suatu percobaan.
+                    <div class="analogy">
+                        <p>Kalau kamu <strong>lempar sebuah dadu bersisi enam</strong>, ruang sampelnya adalah semua mata dadu yang bisa muncul, yaitu <span class="math-formula">S = \{1, 2, 3, 4, 5, 6\}</span>. Kalau kamu <strong>lempar sekeping koin</strong>, ruang sampelnya <span class="math-formula">S = \{\text{Angka, Gambar}\}</span>.</p>
+                    </div>
+                </li>
+                <li><strong>Titik Sampel:</strong> Setiap <strong>anggota atau elemen tunggal</strong> dari ruang sampel.
+                    <div class="analogy">
+                        <p>Dari contoh lempar dadu tadi, angka '4' itu salah satu titik sampel. Sisi 'Gambar' pada koin juga titik sampel.</p>
+                    </div>
+                </li>
+                <li><strong>Kejadian (A) (Event):</strong> Ini adalah <strong>himpunan bagian</strong> dari ruang sampel. Artinya, kejadian adalah satu atau beberapa hasil spesifik yang kita harapkan atau amati dari suatu percobaan.
+                    <div class="analogy">
+                        <p>Masih soal dadu, 'kejadian muncul mata dadu genap' itu adalah <span class="math-formula">A = \{2, 4, 6\}</span>. 'Kejadian muncul mata dadu kurang dari 3' itu <span class="math-formula">B = \{1, 2\}</span>.</p>
+                    </div>
+                    Kejadian bisa <strong>sederhana</strong> (hanya terdiri dari satu titik sampel, misal muncul angka 3 pada pelemparan dadu) atau <strong>majemuk</strong> (terdiri dari beberapa titik sampel, misal muncul angka genap).
+                </li>
+            </ul>
+            <p>Pemahaman yang kuat tentang ruang sampel, titik sampel, dan kejadian adalah fondasi mutlak untuk semua perhitungan peluang. Tanpa bisa mendefinisikan ini dengan benar, kita akan kesulitan menentukan nilai peluang suatu peristiwa.</p>
+
+            <h3>4.2. Menghitung Peluang: Rumus Ajaibnya</h3>
+            <p>Setelah kenalan sama konsep dasarnya, sekarang gimana cara ngitungnya? Untuk peluang klasik (di mana setiap titik sampel punya kemungkinan muncul yang sama), rumusnya simpel banget:</p>
+            <p class="text-center font-bold text-lg text-teal-700">Rumus Dasar Peluang Klasik: <span class="math-formula">P(A) = \frac{n(A)}{n(S)}</span></p>
+            <p>Penjelasan:</p>
+            <ul>
+                <li><span class="math-formula">P(A)</span> adalah Peluang terjadinya kejadian A.</li>
+                <li><span class="math-formula">n(A)</span> adalah banyaknya anggota (titik sampel) dalam kejadian A (hasil yang diharapkan).</li>
+                <li><span class="math-formula">n(S)</span> adalah banyaknya anggota dalam ruang sampel (semua hasil yang mungkin).</li>
+            </ul>
+            <div class="example-box">
+                <h5>Contoh Soal Sederhana:</h5>
+                <ol>
+                    <li>
+                        <p>"Dari seperangkat kartu bridge (total 52 kartu), berapa peluang terambil kartu As secara acak?"</p>
+                        <p>Ruang sampelnya semua kartu, jadi <span class="math-formula">n(S) = 52</span>.<br>
+                        Kejadian yang diharapkan (A) adalah terambil kartu As. Ada 4 kartu As dalam satu set (As Hati, As Wajik, As Keriting, As Sekop). Jadi, <span class="math-formula">n(A) = 4</span>.<br>
+                        Maka, <span class="math-formula">P(\text{As}) = \frac{n(A)}{n(S)} = \frac{4}{52} = \frac{1}{13}</span>.</p>
+                    </li>
+                    <li>
+                        <p>"Sebuah dadu bersisi enam dilempar satu kali. Berapa peluang muncul mata dadu 5?".</p>
+                        <p>Ruang sampel <span class="math-formula">S = \{1, 2, 3, 4, 5, 6\}</span>, jadi <span class="math-formula">n(S) = 6</span>.<br>
+                        Kejadian yang diharapkan (A) adalah muncul mata dadu 5. Hanya ada satu cara, yaitu munculnya angka 5 itu sendiri. Jadi, <span class="math-formula">n(A) = 1</span>.<br>
+                        Maka, <span class="math-formula">P(\text{mata dadu 5}) = \frac{n(A)}{n(S)} = \frac{1}{6}</span>.</p>
+                    </li>
+                    <li>
+                        <p>"Rudi memiliki dua buah koin 1000 rupiah, lalu melempar kedua koin tersebut bersamaan. Berapa peluang muncul gambar pada kedua koin?".</p>
+                        <p>Misal A = Angka, G = Gambar. Ruang sampelnya <span class="math-formula">S = \{\text{AA, AG, GA, GG}\}</span>. Jadi, <span class="math-formula">n(S) = 4</span>.<br>
+                        Kejadian yang diharapkan (K) adalah muncul gambar pada kedua koin, yaitu GG. Jadi, <span class="math-formula">n(K) = 1</span>.<br>
+                        Maka, <span class="math-formula">P(\text{GG}) = \frac{n(K)}{n(S)} = \frac{1}{4}</span>.</p>
+                    </li>
+                </ol>
+            </div>
+            <p>Latihan dengan contoh-contoh sederhana menggunakan rumus dasar ini penting sebelum masuk ke konsep yang lebih kompleks. Pastikan kamu bisa menentukan <span class="math-formula">n(A)</span> dan <span class="math-formula">n(S)</span> dengan benar!</p>
+
+            <h3>4.3. Frekuensi Harapan: Berapa Kali Sih Harusnya Muncul?</h3>
+            <p>Frekuensi harapan (<span class="math-formula">F_h</span>) itu adalah perkiraan berapa kali suatu kejadian diharapkan akan muncul jika suatu percobaan dilakukan berulang-ulang sebanyak <span class="math-formula">N</span> kali. Ini menghubungkan peluang teoretis dengan hasil yang bisa kita antisipasi dalam praktik.</p>
+            <p class="text-center font-bold text-lg text-teal-700">Rumus Frekuensi Harapan: <span class="math-formula">F_h(A) = P(A) \times N</span></p>
+            <p>Dimana:</p>
+            <ul>
+                <li><span class="math-formula">F_h(A)</span> adalah frekuensi harapan kejadian A.</li>
+                <li><span class="math-formula">P(A)</span> adalah peluang terjadinya kejadian A dalam satu kali percobaan.</li>
+                <li><span class="math-formula">N</span> adalah banyaknya percobaan yang dilakukan.</li>
+            </ul>
+            <div class="analogy">
+                <p>"Kalau kamu <strong>lempar sekeping koin sebanyak 100 kali</strong>, peluang muncul sisi Gambar dalam sekali lempar kan <span class="math-formula">P(\text{Gambar}) = 1/2</span>. Nah, frekuensi harapan muncul Gambar dalam 100 kali lemparan itu ya <span class="math-formula">F_h(\text{Gambar}) = P(\text{Gambar}) \times N = \frac{1}{2} \times 100 = 50</span> kali. Artinya, kita 'berharap' atau memperkirakan sisi Gambar akan muncul sekitar 50 kali dari 100 lemparan itu". Tentu saja, dalam kenyataan mungkin tidak persis 50 kali, tapi secara teoretis itulah harapannya.</p>
+            </div>
+            <div class="example-box">
+                <h5>Contoh Soal:</h5>
+                <p>"Sebuah dadu dilemparkan ke atas sebanyak 36 kali. Berapa frekuensi harapan munculnya mata dadu bernomor 3?".</p>
+                <p>Peluang muncul mata dadu 3 dalam sekali lempar, <span class="math-formula">P(\text{mata 3}) = 1/6</span>.<br>
+                Banyaknya percobaan, <span class="math-formula">N = 36</span> kali.<br>
+                Maka, frekuensi harapan muncul mata dadu 3 adalah:<br>
+                <span class="math-formula">F_h(\text{mata 3}) = P(\text{mata 3}) \times N = \frac{1}{6} \times 36 = 6</span> kali.<br>
+                Jadi, kita berharap mata dadu 3 akan muncul sebanyak 6 kali dari 36 kali pelemparan.</p>
+            </div>
+
+            <h3>4.4. Kaidah Pencacahan: Menghitung Semua Kemungkinan Biar Nggak Salah</h3>
+            <p>Sebelum kita bisa menghitung peluang <span class="math-formula">P(A) = n(A)/n(S)</span> dengan akurat, kita seringkali harus tahu dulu ada berapa banyak semua kemungkinan hasil (<span class="math-formula">n(S)</span>) dan berapa banyak cara kejadian yang kita inginkan itu bisa muncul (<span class="math-formula">n(A)</span>). Nah, kaidah pencacahan ini adalah serangkaian aturan atau jurus buat menghitung banyaknya cara suatu kejadian dapat terjadi atau banyaknya susunan/pilihan yang mungkin terbentuk. Ini penting banget, terutama kalau kemungkinannya banyak dan nggak bisa didaftar satu-satu.</p>
+
+            <h4>Aturan Penjumlahan:</h4>
+            <p>Dipakai kalau ada beberapa pilihan kejadian atau tugas yang <strong>tidak bisa dilakukan secara bersamaan (saling lepas atau eksklusif)</strong>. Jika kejadian pertama bisa dilakukan dengan <span class="math-formula">n_1</span> cara, kejadian kedua dengan <span class="math-formula">n_2</span> cara, dan seterusnya sampai kejadian ke-<span class="math-formula">k</span> dengan <span class="math-formula">n_k</span> cara, maka total cara untuk melakukan salah satu dari kejadian tersebut adalah <span class="math-formula">n_1 + n_2 + \dots + n_k</span>.</p>
+            <div class="analogy">
+                <p>"Kamu mau pergi dari kota A ke kota B. Ada 3 pilihan merek bus dan 2 pilihan merek kereta api. Berapa banyak pilihan kendaraan yang bisa kamu naiki? Ya tinggal dijumlahin aja: <span class="math-formula">3 (\text{bus}) + 2 (\text{kereta}) = 5</span> pilihan kendaraan. Kan nggak mungkin kamu naik bus sambil naik kereta barengan untuk perjalanan yang sama."</p>
+            </div>
+
+            <h4>Aturan Perkalian (Filling Slots / Aturan Pengisian Tempat):</h4>
+            <p>Dipakai kalau suatu prosedur atau kejadian terdiri dari <strong>beberapa tahap atau langkah yang berurutan</strong>, dan kita mau tahu total cara prosedur itu bisa diselesaikan. Jika tahap pertama bisa dilakukan dengan <span class="math-formula">n_1</span> cara, tahap kedua bisa dilakukan dengan <span class="math-formula">n_2</span> cara (setelah tahap pertama selesai), dan seterusnya sampai tahap ke-<span class="math-formula">k</span> bisa dilakukan dengan <span class="math-formula">n_k</span> cara, maka total cara untuk menyelesaikan seluruh prosedur adalah <span class="math-formula">n_1 \times n_2 \times \dots \times n_k</span>.</p>
+            <div class="analogy">
+                <p>"Kamu punya 3 pilihan baju dan 2 pilihan celana. Berapa banyak pasang setelan baju-celana berbeda yang bisa kamu pakai? Tahap 1: pilih baju (ada 3 cara). Tahap 2: pilih celana (ada 2 cara). Totalnya ada <span class="math-formula">3 \times 2 = 6</span> pasang setelan berbeda."</p>
+            </div>
+
+            <h4>Permutasi (Pentingin Urutan!):</h4>
+            <p>Permutasi adalah susunan atau pengaturan beberapa objek dari suatu himpunan di mana <strong>urutannya diperhatikan</strong>. Jadi, susunan AB dianggap berbeda dengan susunan BA.</p>
+            <p><strong>Rumus Permutasi <span class="math-formula">r</span> objek dari <span class="math-formula">n</span> objek yang tersedia (<span class="math-formula">nPr</span> atau <span class="math-formula">P(n,r)</span>):</strong> <span class="math-formula">P(n,r) = \frac{n!}{(n-r)!}</span><br>
+            dimana <span class="math-formula">n!</span> (n faktorial) adalah <span class="math-formula">n \times (n-1) \times (n-2) \times \dots \times 1</span>. Dan <span class="math-formula">0! = 1</span>.</p>
+            <div class="analogy">
+                <p>"Milih <strong>juara 1, juara 2, dan juara 3</strong> dari 5 finalis lomba menyanyi. Kalau si A jadi juara 1, si B juara 2, si C juara 3, itu beda kan sama kalau si B juara 1, si A juara 2, si C juara 3? Urutannya penting banget! Nah, ini pakai permutasi."</p>
+            </div>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>"Dari 6 orang calon pengurus OSIS, akan dipilih Ketua, Sekretaris, dan Bendahara. Ada berapa banyak susunan pengurus yang mungkin terbentuk?"<br>
+                Di sini <span class="math-formula">n=6</span> (total calon), <span class="math-formula">r=3</span> (jabatan yang akan diisi, urutan penting).<br>
+                <span class="math-formula">P(6,3) = \frac{6!}{(6-3)!} = \frac{6!}{3!} = \frac{6 \times 5 \times 4 \times 3 \times 2 \times 1}{3 \times 2 \times 1} = 6 \times 5 \times 4 = 120</span> susunan.</p>
+            </div>
+            <p>Ada juga permutasi dengan unsur yang sama, dan permutasi siklis (melingkar), tapi kita fokus ke yang dasar dulu ya.</p>
+
+            <h4>Kombinasi (Urutan Nggak Penting!):</h4>
+            <p>Kombinasi adalah pemilihan beberapa objek dari suatu himpunan di mana <strong>urutannya tidak diperhatikan</strong>. Jadi, memilih objek A lalu objek B dianggap sama dengan memilih objek B lalu objek A.</p>
+            <p><strong>Rumus Kombinasi <span class="math-formula">r</span> objek dari <span class="math-formula">n</span> objek yang tersedia (<span class="math-formula">nCr</span> atau <span class="math-formula">C(n,r)</span> atau <span class="math-formula">\binom{n}{r}</span>):</strong> <span class="math-formula">C(n,r) = \frac{n!}{r!(n-r)!}</span></p>
+            <div class="analogy">
+                <p>"Milih <strong>3 orang perwakilan kelas</strong> dari 30 siswa buat ikut lomba cerdas cermat. Kalau yang kepilih si A, si B, dan si C, itu sama aja kan timnya kayak yang kepilih si B, si C, dan si A? Urutan pemilihan mereka nggak ngaruh ke tim yang terbentuk. Nah, ini pakai kombinasi."</p>
+            </div>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>"Dari 7 orang siswa berprestasi, akan dipilih 3 orang untuk mendapatkan beasiswa. Ada berapa banyak cara memilih ketiga siswa tersebut?"<br>
+                Di sini <span class="math-formula">n=7</span>, <span class="math-formula">r=3</span> (urutan tidak penting).<br>
+                <span class="math-formula">C(7,3) = \frac{7!}{3!(7-3)!} = \frac{7!}{3!4!} = \frac{7 \times 6 \times 5 \times 4!}{3 \times 2 \times 1 \times 4!} = \frac{7 \times 6 \times 5}{3 \times 2 \times 1} = 7 \times 5 = 35</span> cara.</p>
+            </div>
+            <p>Perbedaan fundamental antara permutasi dan kombinasi (apakah urutan diperhatikan atau tidak) harus dipahami betul karena ini sering jadi sumber kebingungan. Kaidah pencacahan ini adalah alat dasar untuk menentukan <span class="math-formula">n(A)</span> dan <span class="math-formula">n(S)</span> dalam banyak soal peluang yang lebih kompleks.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg interactive-card">
+                    <h3 class="text-xl font-semibold mb-4 text-teal-700">Kalkulator Permutasi & Kombinasi</h3>
+                    <p class="text-gray-600 mb-4 text-base">Bingung bedanya permutasi dan kombinasi? Coba kalkulator ini! Ingat, permutasi memperhatikan urutan, kombinasi tidak. Masukkan nilai <span class="math-formula">n</span> (total objek) dan <span class="math-formula">r</span> (objek yang dipilih).</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="n-value" class="font-medium">Total objek (n):</label>
+                            <input type="number" id="n-value" class="w-full p-2 border rounded mt-1" value="6">
+                        </div>
+                        <div>
+                            <label for="r-value" class="font-medium">Objek yang dipilih (r):</label>
+                            <input type="number" id="r-value" class="w-full p-2 border rounded mt-1" value="3">
+                        </div>
+                         <div class="flex space-x-4">
+                            <button id="calc-perm" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg transition">Hitung Permutasi</button>
+                            <button id="calc-comb" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg transition">Hitung Kombinasi</button>
+                        </div>
+                    </div>
+                    <div id="perm-comb-result" class="mt-4 p-4 bg-gray-50 rounded-lg hidden text-base"></div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg interactive-card">
+                    <h3 class="text-xl font-semibold mb-4 text-teal-700">Simulator Lempar Dadu</h3>
+                    <p class="text-gray-600 mb-4 text-base">Lakukan percobaan melempar dadu! Klik tombol untuk melempar dan lihat bagaimana frekuensi kemunculan tiap sisi dibandingkan dengan peluang teoretisnya (<span class="math-formula">1/6</span>). Ini bisa membantu memahami konsep frekuensi harapan.</p>
+                    <div class="text-center">
+                        <div id="dice-face" class="text-7xl font-bold w-32 h-32 mx-auto border-4 border-gray-300 rounded-2xl flex items-center justify-center bg-white mb-4">?</div>
+                        <button id="roll-dice" class="btn-primary font-bold py-2 px-4 rounded-lg">Lempar Dadu!</button>
+                    </div>
+                    <div id="dice-stats" class="mt-4 text-sm">
+                        <p>Total Lemparan: <span id="total-rolls" class="font-bold">0</span></p>
+                        <div id="dice-results-display" class="grid grid-cols-3 gap-2 mt-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>4.5. Peluang Kejadian Majemuk: Saat Ada Lebih dari Satu Kejadian</h3>
+            <p>Kadang, kita pengen tahu peluang dari gabungan beberapa kejadian, atau kejadian yang saling berhubungan, atau kejadian yang terjadi secara berurutan. Ini namanya kejadian majemuk.</p>
+
+            <h4>Peluang Gabungan Dua Kejadian (<span class="math-formula">P(A \cup B)</span> = Peluang kejadian A ATAU kejadian B terjadi):</h4>
+            <p>Kata kuncinya "ATAU".</p>
+            <ul>
+                <li><strong>Kejadian Saling Lepas (Mutually Exclusive Events):</strong> Dua kejadian disebut saling lepas jika keduanya <strong>tidak mungkin terjadi secara bersamaan</strong>. Artinya, tidak ada irisan (elemen bersama) antara kejadian A dan kejadian B. Jika A terjadi, maka B tidak terjadi, begitu pula sebaliknya.
+                    <p>Rumus: <span class="math-formula">P(A \cup B) = P(A) + P(B)</span>.</p>
+                    <div class="analogy">
+                        <p>"Dari setumpuk kartu bridge, berapa peluang terambil kartu berwarna Merah ATAU kartu berwarna Hitam dalam sekali pengambilan? Karena tidak ada kartu yang warnanya merah sekaligus hitam, ini kejadian saling lepas. Tinggal jumlahkan peluang masing-masing."</p>
+                    </div>
+                    <div class="example-box">
+                        <h5>Contoh:</h5>
+                        <p>Dalam pelemparan sebuah dadu, kejadian A adalah muncul mata dadu 2 (<span class="math-formula">P(A)=1/6</span>), dan kejadian B adalah muncul mata dadu 5 (<span class="math-formula">P(B)=1/6</span>). Kejadian A dan B saling lepas. Peluang muncul mata dadu 2 ATAU 5 adalah <span class="math-formula">P(A \cup B) = P(A) + P(B) = 1/6 + 1/6 = 2/6 = 1/3</span>.</p>
+                    </div>
+                </li>
+                <li><strong>Kejadian Tidak Saling Lepas (Non-Mutually Exclusive Events):</strong> Dua kejadian yang <strong>bisa saja terjadi secara bersamaan</strong>. Artinya, ada irisan (elemen bersama) antara kejadian A dan kejadian B.
+                    <p>Rumus: <span class="math-formula">P(A \cup B) = P(A) + P(B) – P(A \cap B)</span>.<br>
+                    Bagian <span class="math-formula">P(A \cap B)</span> (peluang A DAN B terjadi bersamaan) dikurangkan agar irisan tidak dihitung dua kali.</p>
+                    <div class="analogy">
+                        <p>"Dari setumpuk kartu bridge, berapa peluang terambil kartu As ATAU kartu berwarna Hati? Ada kartu yang merupakan As sekaligus Hati (yaitu As Hati), jadi ini tidak saling lepas."</p>
+                    </div>
+                    <div class="example-box">
+                        <h5>Contoh:</h5>
+                        <p>Dalam pelemparan sebuah dadu, kejadian A adalah muncul mata dadu ganjil (<span class="math-formula">\{1,3,5\}</span>, <span class="math-formula">P(A)=3/6</span>), dan kejadian B adalah muncul mata dadu prima (<span class="math-formula">\{2,3,5\}</span>, <span class="math-formula">P(B)=3/6</span>). Irisannya adalah <span class="math-formula">A \cap B = \{3,5\}</span> (ganjil dan prima), sehingga <span class="math-formula">P(A \cap B) = 2/6</span>. Peluang muncul mata dadu ganjil ATAU prima adalah <span class="math-formula">P(A \cup B) = P(A) + P(B) - P(A \cap B) = 3/6 + 3/6 - 2/6 = 4/6 = 2/3</span>.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <h4>Peluang Kejadian Saling Bebas (Independent Events) (<span class="math-formula">P(A \cap B)</span> = Peluang kejadian A DAN kejadian B terjadi):</h4>
+            <p>Kata kuncinya "DAN", dan kejadiannya tidak saling mempengaruhi. Dua kejadian disebut saling bebas jika terjadinya kejadian pertama <strong>tidak mempengaruhi</strong> peluang terjadinya kejadian kedua.</p>
+            <p>Rumus: <span class="math-formula">P(A \cap B) = P(A) \times P(B)</span>.</p>
+            <div class="analogy">
+                <p>"Kamu <strong>lempar sekeping koin DAN sebuah dadu</strong> secara bersamaan. Peluang muncul Gambar pada koin (<span class="math-formula">P(G)=1/2</span>) tidak dipengaruhi oleh peluang muncul angka 6 pada dadu (<span class="math-formula">P(6)=1/6</span>). Jadi, peluang muncul Gambar DAN angka 6 adalah <span class="math-formula">P(G \cap 6) = P(G) \times P(6) = 1/2 \times 1/6 = 1/12</span>."</p>
+            </div>
+
+            <h4>Peluang Kejadian Bersyarat (Conditional Probability) (<span class="math-formula">P(B|A)</span> = Peluang kejadian B terjadi JIKA kejadian A sudah terjadi):</h4>
+            <p>Ini adalah peluang terjadinya suatu kejadian (B) dengan syarat atau diketahui bahwa kejadian lain (A) <strong>sudah terjadi duluan</strong>. Kejadian A ini menjadi 'syarat' atau kondisi yang mempengaruhi peluang B. Ini sering terjadi pada kejadian yang tidak saling bebas (dependent events), misalnya pengambilan tanpa pengembalian.</p>
+            <p>Rumus: <span class="math-formula">P(B|A) = \frac{P(A \cap B)}{P(A)}</span>, dengan syarat <span class="math-formula">P(A) > 0</span>.<br>
+            Atau bisa juga ditulis <span class="math-formula">P(A \cap B) = P(A) \times P(B|A)</span>.</p>
+            <div class="analogy">
+                <p>"Dari sebuah kotak berisi 3 donat cokelat dan 2 donat keju, kamu ambil satu donat (ini kejadian A). <strong>Tanpa dikembalikan</strong>, temanmu ambil satu lagi (ini kejadian B). Peluang temanmu dapat donat cokelat (kejadian B) itu sangat dipengaruhi oleh donat apa yang kamu ambil pertama kali (kejadian A). Kalau kamu ambil donat cokelat, sisa donat cokelat berkurang, begitu juga total donat. Ini kejadian bersyarat."</p>
+            </div>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>"Dalam sebuah kotak ada 2 bola merah dan 3 bola hijau. Arifa mengambil dua buah bola satu per satu tanpa pengembalian. Jika pada pengambilan pertama terambil bola hijau (peluangnya <span class="math-formula">P(H_1) = 3/5</span>), berapakah peluang terambilnya bola merah pada pengambilan kedua (<span class="math-formula">P(M_2|H_1)</span>)?".<br>
+                Setelah bola hijau pertama diambil, sisa bola di kotak adalah 2 merah dan 2 hijau (total 4 bola).<br>
+                Maka, <span class="math-formula">P(M_2|H_1) = \frac{\text{jumlah bola merah}}{\text{total sisa bola}} = \frac{2}{4} = \frac{1}{2}</span>.<br>
+                Peluang terambil hijau pertama DAN merah kedua adalah <span class="math-formula">P(H_1 \cap M_2) = P(H_1) \times P(M_2|H_1) = \frac{3}{5} \times \frac{1}{2} = \frac{3}{10}</span>.</p>
+            </div>
+
+            <h4>Peluang Komplemen Suatu Kejadian (<span class="math-formula">P(A')</span> atau <span class="math-formula">P(A^c)</span>):</h4>
+            <p>Ini adalah peluang bahwa kejadian A <strong>TIDAK terjadi</strong>.</p>
+            <p>Rumus: <span class="math-formula">P(A') = 1 – P(A)</span>.<br>
+            Karena total peluang semua kemungkinan dalam ruang sampel adalah 1.</p>
+            <div class="analogy">
+                <p>"Kalau peluang besok akan turun hujan adalah 0.7 (atau 70%), berarti peluang besok TIDAK akan turun hujan ya <span class="math-formula">1 - 0.7 = 0.3</span> (atau 30%)."</p>
+            </div>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>Jika peluang seorang siswa lulus ujian adalah 0.85, maka peluang siswa tersebut tidak lulus adalah <span class="math-formula">P(\text{tidak lulus}) = 1 - P(\text{lulus}) = 1 - 0.85 = 0.15</span>.</p>
+            </div>
+            <p>Membedakan kata kunci "ATAU" (biasanya melibatkan penjumlahan, perhatikan apakah saling lepas atau tidak) dan "DAN" (biasanya melibatkan perkalian, perhatikan apakah saling bebas atau bersyarat) sangat membantu dalam memilih rumus yang tepat.</p>
+
+            <h3>4.6. Distribusi Peluang: Sekilas Tentang Sebaran Kemungkinan (Pengenalan Sederhana)</h3>
+            <p>Ini konsep yang sedikit lebih lanjut, tapi dasarnya penting buat kamu tahu sebagai pengantar. Distribusi peluang itu kayak <strong>peta yang nunjukin semua kemungkinan nilai</strong> yang bisa diambil sama suatu <strong>peubah acak (random variable)</strong> beserta peluang masing-masing nilai itu untuk muncul. Peubah acak itu variabel yang nilainya ditentukan oleh hasil dari suatu percobaan acak.</p>
+
+            <h4>Peubah Acak Diskrit:</h4>
+            <p>Ini adalah peubah acak yang nilainya bisa dihitung atau berupa bilangan bulat (cacah). Contohnya, jumlah sisi Gambar yang muncul saat melempar beberapa koin, atau jumlah mata dadu yang muncul saat melempar dadu.</p>
+            <div class="example-box">
+                <h5>Misalnya:</h5>
+                <p>Andi melempar 3 koin. Jika peubah acak <span class="math-formula">X</span> adalah "banyak muncul Gambar", maka nilai <span class="math-formula">X</span> yang mungkin adalah <span class="math-formula">\{0, 1, 2, 3\}</span>.<br>
+                (0 Gambar: AAA; 1 Gambar: AAG, AGA, GAA; 2 Gambar: AGG, GAG, GGA; 3 Gambar: GGG).</p>
+            </div>
+
+            <h4>Distribusi Peluang Diskrit Sederhana:</h4>
+            <p>Ini adalah tabel atau fungsi yang memasangkan setiap nilai peubah acak diskrit dengan peluangnya. Jumlah semua peluang dalam distribusi peluang harus sama dengan 1.</p>
+            <div class="example-box">
+                <h5>Contoh:</h5>
+                <p>Kita lempar dua keping koin. Peubah acak <span class="math-formula">X</span> = banyak muncul Angka.<br>
+                Ruang sampel <span class="math-formula">S = \{\text{AA, AG, GA, GG}\}</span>.<br>
+                Nilai <span class="math-formula">X</span> yang mungkin:<br>
+                <span class="math-formula">X=0</span> (muncul 0 Angka, berarti GG). Ada 1 cara. Peluang <span class="math-formula">P(X=0) = 1/4</span>.<br>
+                <span class="math-formula">X=1</span> (muncul 1 Angka, berarti AG atau GA). Ada 2 cara. Peluang <span class="math-formula">P(X=1) = 2/4 = 1/2</span>.<br>
+                <span class="math-formula">X=2</span> (muncul 2 Angka, berarti AA). Ada 1 cara. Peluang <span class="math-formula">P(X=2) = 1/4</span>.<br>
+                Distribusi peluangnya bisa disajikan dalam tabel:</p>
+                <table>
+                    <thead><tr><th><span class="math-formula">x</span> (Nilai <span class="math-formula">X</span>)</th><th>0</th><th>1</th><th>2</th></tr></thead>
+                    <tbody><tr><td><span class="math-formula">P(X=x)</span></td><td>1/4</td><td>1/2</td><td>1/4</td></tr></tbody>
+                </table>
+                <p>Perhatikan <span class="math-formula">1/4 + 1/2 + 1/4 = 1</span>.</p>
+            </div>
+            <p>Ini hanya pengenalan, jadi fokus pada pemahaman intuitif menggunakan contoh sederhana seperti pelemparan koin. Detail matematis yang lebih rumit tentang berbagai jenis distribusi diskrit (seperti Binomial, Poisson, dll.) akan dipelajari di tingkat yang lebih lanjut.</p>
+
+            <h3>Rangkuman Bab 4 & Tips Belajar:</h3>
+            <p>Peluang itu seru banget karena ngajarin kita mikir logis tentang ketidakpastian dan membuat perkiraan yang terukur. Dari main game, memprediksi cuaca, sampai ngambil keputusan penting dalam hidup atau bisnis, konsep peluang ini kepake banget!</p>
+            <p>Tips:</p>
+            <ol>
+                <li>Pahami dulu bedanya <strong>permutasi (urutan penting)</strong> dan <strong>kombinasi (urutan nggak penting)</strong>. Ini kunci buat mecahin banyak soal, terutama dalam menentukan <span class="math-formula">n(A)</span> dan <span class="math-formula">n(S)</span>.</li>
+                <li>Kalau ketemu soal kejadian majemuk, perhatiin banget kata hubungnya: "<strong>ATAU</strong>" atau "<strong>DAN</strong>". Ini nentuin apakah kamu harus menjumlahkan peluang atau mengalikannya, dan apakah ada syarat tambahan (saling lepas, saling bebas, bersyarat).</li>
+                <li>Jangan takut sama istilah-istilahnya. Coba kaitin setiap konsep dengan contoh sehari-hari yang sederhana biar lebih 'nempel' di otak dan mudah diingat.</li>
+                <li>Banyak latihan soal dengan variasi yang berbeda akan sangat membantu mengasah intuisi dalam memecahkan masalah peluang.</li>
+            </ol>
+
+            <h4>Tabel 7: Kaidah Pencacahan: Kapan Pakai Jurus Apa?</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jenis Kaidah</th>
+                        <th>Kapan Digunakan (Ciri Khas Soal)</th>
+                        <th>Contoh Sederhana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Aturan Penjumlahan</strong></td>
+                        <td>Jika ada beberapa pilihan kejadian yang SALING LEPAS (tidak bisa terjadi bersamaan). Kata kunci "atau".</td>
+                        <td>Ada 3 jenis bus dan 2 jenis kereta ke kota X. Banyak cara ke kota X = <span class="math-formula">3+2=5</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aturan Perkalian</strong></td>
+                        <td>Jika suatu prosedur terdiri dari beberapa TAHAPAN BERURUTAN.</td>
+                        <td>Punya 3 baju dan 2 celana, banyak pasangan = <span class="math-formula">3 \times 2 = 6</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Permutasi</strong></td>
+                        <td>Menyusun/memilih objek di mana URUTAN DIPERHATIKAN.</td>
+                        <td>Memilih Juara 1, 2, 3 dari 10 finalis. Menyusun kata dari huruf berbeda.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kombinasi</strong></td>
+                        <td>Memilih objek di mana URUTAN TIDAK DIPERHATIKAN.</td>
+                        <td>Memilih 3 orang tim dari 10 siswa. Mengambil 2 bola sekaligus dari kantong.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Tabel 8: Peta Peluang Kejadian Majemuk</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jenis Kejadian Majemuk</th>
+                        <th>Kata Kunci / Ciri Khas</th>
+                        <th>Rumus Utama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Gabungan Saling Lepas</strong></td>
+                        <td>A ATAU B; A dan B tidak bisa terjadi bersamaan.</td>
+                        <td><span class="math-formula">P(A \cup B) = P(A) + P(B)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gabungan Tidak Saling Lepas</strong></td>
+                        <td>A ATAU B; A dan B bisa terjadi bersamaan (ada irisan).</td>
+                        <td><span class="math-formula">P(A \cup B) = P(A) + P(B) – P(A \cap B)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kejadian Saling Bebas</strong></td>
+                        <td>A DAN B; Terjadinya A tidak mempengaruhi terjadinya B (dan sebaliknya).</td>
+                        <td><span class="math-formula">P(A \cap B) = P(A) \times P(B)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kejadian Bersyarat (Tidak Bebas)</strong></td>
+                        <td>Peluang B terjadi JIKA A sudah terjadi. Pengambilan tanpa pengembalian.</td>
+                        <td><span class="math-formula">P(B|A) = \frac{P(A \cap B)}{P(A)}</span>  atau  <span class="math-formula">P(A \cap B) = P(A) \times P(B|A)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Komplemen Kejadian</strong></td>
+                        <td>Peluang kejadian A TIDAK terjadi.</td>
+                        <td><span class="math-formula">P(A') = 1 – P(A)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="prose mt-12">
+            <div class="text-center">
+                 <h2 class="text-3xl font-bold text-teal-800">Penutup</h2>
+            </div>
+            <p>Nah, itu dia petualangan kita di dunia Matematika kelas 10 semester 2! Dari mecahin teka-teki pakai sistem persamaan dan pertidaksamaan linear, ngagumin lengkungan indah dari fungsi kuadrat, jadi detektif data yang handal di statistika, sampai belajar nebak berbagai kemungkinan seru di dunia peluang. Ternyata matematika itu nggak jauh-jauh dari hidup kita, kan? Setiap konsep yang dipelajari punya aplikasi dan relevansinya masing-masing dalam memecahkan masalah atau memahami fenomena di sekitar.</p>
+            <p>Ingat, Sobat Pintar, kunci belajar matematika itu bukan cuma sekadar hafal rumus, tapi yang lebih penting adalah <strong>paham konsepnya</strong> dan <strong>sering berlatih</strong> mengerjakan soal dengan berbagai variasi. Jangan pernah takut buat bertanya kalau ada yang bingung, dan jangan takut juga buat mencoba meskipun mungkin nanti salah. Setiap kesalahan itu adalah pelajaran berharga yang bikin kita makin ngerti. Tetap semangat, terus eksplorasi, dan temukan asyiknya matematika versi kamu sendiri! Sampai jumpa di materi-materi seru lainnya!</p>
+        </section>
+    </main>
+    
+    <footer class="text-center py-6 text-gray-500 text-sm">
+        <p>&copy; 2025 Dasbor Belajar Matematika Keren. Dibuat untuk mempermudah belajar.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNav = document.getElementById('mobile-nav');
+            const sections = document.querySelectorAll('.content-section');
+
+            function setActiveSection(hash) {
+                const targetHash = hash || '#spl'; 
+                
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.hash === targetHash);
+                });
+
+                sections.forEach(section => {
+                    section.classList.toggle('active', '#' + section.id === targetHash);
+                });
+                
+                if (mobileNav.value !== targetHash) {
+                    mobileNav.value = targetHash;
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    history.pushState(null, '', this.hash);
+                    setActiveSection(this.hash);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            mobileNav.addEventListener('change', function(e) {
+                 e.preventDefault();
+                 const targetHash = this.value;
+                 history.pushState(null, '', targetHash);
+                 setActiveSection(targetHash);
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            window.addEventListener('popstate', () => {
+                setActiveSection(location.hash);
+            });
+            
+            setActiveSection(location.hash || '#spl');
+
+
+            let splChartInstance, parabolaChartInstance, statChartInstance;
+
+            function initSplChart() {
+                const ctx = document.getElementById('splChart').getContext('2d');
+                splChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: { datasets: [] },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { type: 'linear', position: 'bottom', title: { display: true, text: 'x' } },
+                            y: { title: { display: true, text: 'y' } }
+                        },
+                        plugins: {
+                            legend: { display: true },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `(${context.parsed.x.toFixed(2)}, ${context.parsed.y.toFixed(2)})`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function updateSplChart(a1, b1, c1, a2, b2, c2, solution) {
+                const data1 = [], data2 = [];
+                const xMin = -10, xMax = 10; 
+                const yMin = -10, yMax = 10;
+                
+                let relevantXValues = new Set();
+                if (solution && solution.x !== undefined) {
+                    relevantXValues.add(solution.x);
+                }
+                
+                let tempXMin = xMin, tempXMax = xMax;
+
+                if (relevantXValues.size > 0) {
+                    const sortedX = Array.from(relevantXValues).sort((a,b) => a-b);
+                    const midX = solution.x;
+                    tempXMin = Math.min(xMin, midX - 10);
+                    tempXMax = Math.max(xMax, midX + 10);
+                }
+
+
+                for (let x = tempXMin; x <= tempXMax; x+=0.5) {
+                    if (b1 !== 0) {
+                        let y_val = (c1 - a1 * x) / b1;
+                        data1.push({x: x, y: y_val});
+                    }
+                    if (b2 !== 0) {
+                        let y_val = (c2 - a2 * x) / b2;
+                        data2.push({x: x, y: y_val});
+                    }
+                }
+                
+                if (b1 === 0 && a1 !== 0) { 
+                    const xVal = c1/a1;
+                    data1.push({x: xVal, y: yMin-5}, {x: xVal, y: yMax+5});
+                }
+                if (b2 === 0 && a2 !== 0) { 
+                    const xVal = c2/a2;
+                    data2.push({x: xVal, y: yMin-5}, {x: xVal, y: yMax+5});
+                }
+
+
+                splChartInstance.data.datasets = [
+                    {
+                        label: `${a1}x + ${b1}y = ${c1}`,
+                        data: data1,
+                        borderColor: 'rgb(255, 99, 132)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                        fill: false,
+                        tension: 0.1
+                    },
+                    {
+                        label: `${a2}x + ${b2}y = ${c2}`,
+                        data: data2,
+                        borderColor: 'rgb(54, 162, 235)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                        fill: false,
+                        tension: 0.1
+                    }
+                ];
+
+                if(solution && solution.x !== undefined && solution.y !== undefined) {
+                    splChartInstance.data.datasets.push({
+                        label: 'Solusi',
+                        data: [{x: solution.x, y: solution.y}],
+                        pointBackgroundColor: 'rgb(75, 192, 192)',
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        type: 'bubble'
+                    });
+                }
+                
+                splChartInstance.options.scales.x.min = tempXMin;
+                splChartInstance.options.scales.x.max = tempXMax;
+
+                let allYValues = data1.map(p => p.y).concat(data2.map(p => p.y));
+                if(solution && solution.y !== undefined) allYValues.push(solution.y);
+                allYValues = allYValues.filter(y => isFinite(y));
+
+                if(allYValues.length > 0){
+                    const minY = Math.min(...allYValues);
+                    const maxY = Math.max(...allYValues);
+                    const padding = Math.max(5, (maxY-minY)*0.1);
+                    splChartInstance.options.scales.y.min = minY - padding;
+                    splChartInstance.options.scales.y.max = maxY + padding;
+                } else {
+                    splChartInstance.options.scales.y.min = yMin;
+                    splChartInstance.options.scales.y.max = yMax;
+                }
+
+
+                splChartInstance.update();
+            }
+
+            document.getElementById('solveSpl').addEventListener('click', function() {
+                const a1 = parseFloat(document.getElementById('a1').value) || 0;
+                const b1 = parseFloat(document.getElementById('b1').value) || 0;
+                const c1 = parseFloat(document.getElementById('c1').value) || 0;
+                const a2 = parseFloat(document.getElementById('a2').value) || 0;
+                const b2 = parseFloat(document.getElementById('b2').value) || 0;
+                const c2 = parseFloat(document.getElementById('c2').value) || 0;
+                const solutionDiv = document.getElementById('spl-solution');
+
+                const determinant = a1 * b2 - a2 * b1;
+                let solutionText, solutionPoint;
+
+                if (determinant === 0) {
+                    if ((a1 * c2 === a2 * c1) && (b1 * c2 === b2 * c1)) { // Check for dependent system (infinite solutions)
+                         solutionText = "Sistem memiliki <strong>solusi tak hingga</strong> (garis berimpit).";
+                    } else { // Inconsistent system (no solution)
+                         solutionText = "Sistem <strong>tidak memiliki solusi</strong> (garis sejajar).";
+                    }
+                } else {
+                    const x = (c1 * b2 - c2 * b1) / determinant;
+                    const y = (a1 * c2 - a2 * c1) / determinant;
+                    solutionPoint = {x, y};
+                    solutionText = `
+                        <p class="font-semibold">Solusi Ditemukan:</p>
+                        <p><strong>x = ${x.toFixed(2)}</strong></p>
+                        <p><strong>y = ${y.toFixed(2)}</strong></p>
+                        <hr class="my-2">
+                        <p class="text-xs">Ini adalah titik di mana kedua garis berpotongan. Di kehidupan nyata, ini bisa berarti harga satu buku (x) dan satu pulpen (y) yang memenuhi kedua kondisi belanja.</p>
+                    `;
+                }
+                solutionDiv.innerHTML = solutionText;
+                solutionDiv.classList.remove('hidden');
+                updateSplChart(a1, b1, c1, a2, b2, c2, solutionPoint);
+            });
+            
+            initSplChart();
+            document.getElementById('solveSpl').click();
+
+
+            function initParabolaChart() {
+                const ctx = document.getElementById('parabolaChart').getContext('2d');
+                parabolaChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'f(x) = ax² + bx + c',
+                            data: [],
+                            borderColor: '#0D9488',
+                            tension: 0.1,
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { type: 'linear', position: 'bottom', title: { display: true, text: 'x' } },
+                            y: { title: { display: true, text: 'y' } }
+                        },
+                         plugins: { legend: { display: false } }
+                    }
+                });
+            }
+
+            function updateParabola() {
+                const a = parseFloat(document.getElementById('slider-a').value);
+                const b = parseFloat(document.getElementById('slider-b').value);
+                const c = parseFloat(document.getElementById('slider-c').value);
+
+                document.getElementById('value-a').textContent = a.toFixed(1);
+                document.getElementById('value-b').textContent = b.toFixed(1);
+                document.getElementById('value-c').textContent = c.toFixed(1);
+                
+                const data = [];
+                const x_p_slider = (a !== 0) ? -b / (2 * a) : 0;
+                const range = 10; 
+                const step = 0.25;
+
+                for (let x_val = x_p_slider - range; x_val <= x_p_slider + range; x_val += step) {
+                    data.push({ x: x_val, y: a * x_val * x_val + b * x_val + c });
+                }
+                
+                parabolaChartInstance.data.datasets[0].data = data;
+                parabolaChartInstance.data.datasets[0].label = `f(x) = ${a.toFixed(1)}x² + ${b.toFixed(1)}x + ${c.toFixed(1)}`;
+                
+                let allYValues = data.map(p => p.y).filter(y => isFinite(y));
+                if(allYValues.length > 0){
+                    const minY = Math.min(...allYValues);
+                    const maxY = Math.max(...allYValues);
+                    const padding = Math.max(5, (maxY-minY)*0.1);
+                    parabolaChartInstance.options.scales.y.min = minY - padding;
+                    parabolaChartInstance.options.scales.y.max = maxY + padding;
+                }
+
+
+                parabolaChartInstance.update();
+
+                const infoDiv = document.getElementById('parabola-info');
+                let infoText = '';
+                if (a !== 0) {
+                    const x_p = -b / (2 * a);
+                    const y_p = a * x_p * x_p + b * x_p + c;
+                    const D = b*b - 4*a*c;
+
+                    infoText += `<p><strong>Arah Terbuka:</strong> ${a > 0 ? 'Ke Atas (Senyum 😊)' : 'Ke Bawah (Cemberut ☹️)'}</p>`;
+                    infoText += `<p><strong>Titik Puncak:</strong> (${x_p.toFixed(2)}, ${y_p.toFixed(2)})</p>`;
+                    infoText += `<p><strong>Sumbu Simetri:</strong> x = ${x_p.toFixed(2)}</p>`;
+                    infoText += `<p><strong>Diskriminan (D):</strong> ${D.toFixed(2)}</p>`;
+                     if (D > 0) infoText += `<p><strong>Akar:</strong> Memotong sumbu x di 2 titik</p>`;
+                     else if (D === 0) infoText += `<p><strong>Akar:</strong> Menyinggung sumbu x di 1 titik</p>`;
+                     else infoText += `<p><strong>Akar:</strong> Tidak memotong sumbu x</p>`;
+                } else {
+                    infoText = '<p>Ini adalah fungsi linear (garis lurus) karena a = 0.</p>';
+                }
+                infoDiv.innerHTML = infoText;
+            }
+
+            ['slider-a', 'slider-b', 'slider-c'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateParabola);
+            });
+
+            initParabolaChart();
+            updateParabola();
+
+
+            function initStatChart() {
+                const ctx = document.getElementById('statChart').getContext('2d');
+                statChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Frekuensi Nilai',
+                            data: [],
+                            backgroundColor: 'rgba(13, 148, 136, 0.6)',
+                            borderColor: 'rgba(13, 148, 136, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true, title: {display: true, text: 'Frekuensi'} }, x: { title: {display: true, text: 'Rentang Nilai'} } }
+                    }
+                });
+            }
+
+            document.getElementById('calculate-stat').addEventListener('click', function() {
+                const dataStr = document.getElementById('stat-data').value;
+                const data = dataStr.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+                const resultsDiv = document.getElementById('stat-results');
+
+                if (data.length === 0) {
+                    resultsDiv.innerHTML = '<p>Data tidak valid. Masukkan angka yang dipisahkan koma.</p>';
+                    resultsDiv.classList.remove('hidden');
+                    statChartInstance.data.labels = [];
+                    statChartInstance.data.datasets[0].data = [];
+                    statChartInstance.update();
+                    return;
+                }
+
+                data.sort((a, b) => a - b);
+                const n = data.length;
+                const sum = data.reduce((acc, val) => acc + val, 0);
+                const mean = sum / n;
+                
+                let median;
+                if (n % 2 === 0) {
+                    median = (data[n / 2 - 1] + data[n / 2]) / 2;
+                } else {
+                    median = data[Math.floor(n / 2)];
+                }
+
+                const freqMap = data.reduce((acc, val) => {
+                    acc[val] = (acc[val] || 0) + 1;
+                    return acc;
+                }, {});
+                let maxFreq = 0;
+                let modes = [];
+                for (const key in freqMap) {
+                    if (freqMap[key] > maxFreq) {
+                        maxFreq = freqMap[key];
+                        modes = [parseFloat(key)];
+                    } else if (freqMap[key] === maxFreq) {
+                        modes.push(parseFloat(key));
+                    }
+                }
+                const modus = modes.length === n ? 'Tidak ada' : modes.join(', ');
+
+                const range = data[n - 1] - data[0];
+                
+                const q1_idx = Math.floor((n + 1) / 4) -1;
+                const q1 = data[q1_idx];
+
+                const q3_idx = Math.floor(3 * (n + 1) / 4) -1;
+                const q3 = data[q3_idx];
+                const iqr = q3 - q1;
+
+
+                const variance_pop = data.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / n;
+                const stdDev_pop = Math.sqrt(variance_pop);
+                
+                const variance_sample = n > 1 ? data.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / (n-1) : 0;
+                const stdDev_sample = n > 1 ? Math.sqrt(variance_sample) : 0;
+
+
+                let resultsText = `
+                    <p><strong>Jumlah Data (n):</strong> ${n}</p>
+                    <p><strong>Mean (Rata-rata):</strong> ${mean.toFixed(2)}</p>
+                    <p><strong>Median (Nilai Tengah):</strong> ${median.toFixed(2)}</p>
+                    <p><strong>Modus (Paling Sering Muncul):</strong> ${modus}</p>
+                    <hr class="my-2">
+                    <p><strong>Jangkauan (Range):</strong> ${range.toFixed(2)}</p>
+                    <p><strong>Kuartil 1 (Q1):</strong> ${q1 !== undefined ? q1.toFixed(2) : 'N/A'}</p>
+                    <p><strong>Kuartil 3 (Q3):</strong> ${q3 !== undefined ? q3.toFixed(2) : 'N/A'}</p>
+                    <p><strong>Jangkauan Antarkuartil (IQR):</strong> ${iqr !== undefined ? iqr.toFixed(2) : 'N/A'}</p>
+                    <hr class="my-2">
+                    <p><strong>Simpangan Baku (Populasi):</strong> ${stdDev_pop.toFixed(2)}</p>
+                    <p><strong>Varian (Populasi):</strong> ${variance_pop.toFixed(2)}</p>
+                     <p><strong>Simpangan Baku (Sampel):</strong> ${stdDev_sample.toFixed(2)}</p>
+                    <p><strong>Varian (Sampel):</strong> ${variance_sample.toFixed(2)}</p>
+                `;
+                resultsDiv.innerHTML = resultsText;
+                resultsDiv.classList.remove('hidden');
+                
+                const minVal = Math.min(...data);
+                const maxVal = Math.max(...data);
+                const numBins = Math.min(10, Math.ceil(Math.sqrt(n))); // Sturges' rule or simpler heuristic
+                const binWidth = (maxVal - minVal) / numBins > 0 ? (maxVal - minVal) / numBins : 1;
+                
+                const bins = {};
+                const binLabels = [];
+
+                for(let i = 0; i < numBins; i++) {
+                    const binStart = minVal + i * binWidth;
+                    const binEnd = minVal + (i + 1) * binWidth;
+                    const label = `${binStart.toFixed(1)}-${binEnd.toFixed(1)}`;
+                    binLabels.push(label);
+                    bins[label] = 0;
+                }
+                if(numBins === 0 && data.length > 0) { // Case for single unique value
+                    const label = `${data[0].toFixed(1)}-${data[0].toFixed(1)}`;
+                    binLabels.push(label);
+                    bins[label] = 0;
+                }
+
+
+                data.forEach(val => {
+                    for(let i = 0; i < numBins; i++) {
+                        const binStart = minVal + i * binWidth;
+                        const binEnd = minVal + (i + 1) * binWidth;
+                         if (val >= binStart && (val < binEnd || (i === numBins - 1 && val <= binEnd))) { // include maxVal in last bin
+                            const label = `${binStart.toFixed(1)}-${binEnd.toFixed(1)}`;
+                            bins[label]++;
+                            break;
+                        }
+                    }
+                    if(numBins === 0 && data.length > 0){ // Case for single unique value
+                         const label = `${data[0].toFixed(1)}-${data[0].toFixed(1)}`;
+                         bins[label]++;
+                    }
+                });
+
+                statChartInstance.data.labels = binLabels;
+                statChartInstance.data.datasets[0].data = Object.values(bins);
+                statChartInstance.update();
+            });
+
+            initStatChart();
+            document.getElementById('calculate-stat').click();
+
+            
+            function factorial(num) {
+                if (num < 0) return NaN; 
+                if (num === 0) return 1;
+                let result = 1;
+                for (let i = 2; i <= num; i++) {
+                    result *= i;
+                }
+                return result;
+            }
+
+            function calculatePermutation(n, r) {
+                if (n < 0 || r < 0 || n < r) return "Input tidak valid";
+                return factorial(n) / factorial(n - r);
+            }
+
+            function calculateCombination(n, r) {
+                 if (n < 0 || r < 0 || n < r) return "Input tidak valid";
+                 return factorial(n) / (factorial(r) * factorial(n - r));
+            }
+            
+            const permCombResultDiv = document.getElementById('perm-comb-result');
+
+            document.getElementById('calc-perm').addEventListener('click', () => {
+                const n = parseInt(document.getElementById('n-value').value);
+                const r = parseInt(document.getElementById('r-value').value);
+                const result = calculatePermutation(n, r);
+                if (typeof result === 'string') {
+                     permCombResultDiv.innerHTML = `<p class="text-red-500">${result}</p>`;
+                } else {
+                    permCombResultDiv.innerHTML = `
+                        <h4 class="font-bold text-orange-600">Permutasi</h4>
+                        <p class="font-mono">P(${n}, ${r}) = n! / (n-r)!</p>
+                        <p class="text-2xl font-bold mt-2">${result}</p>
+                        <p class="text-xs mt-1">Ini adalah jumlah cara menyusun ${r} objek dari ${n} objek dimana urutan penting (misal: memilih ketua, wakil, sekretaris).</p>
+                    `;
+                }
+                 permCombResultDiv.classList.remove('hidden');
+            });
+
+            document.getElementById('calc-comb').addEventListener('click', () => {
+                const n = parseInt(document.getElementById('n-value').value);
+                const r = parseInt(document.getElementById('r-value').value);
+                const result = calculateCombination(n, r);
+                 if (typeof result === 'string') {
+                     permCombResultDiv.innerHTML = `<p class="text-red-500">${result}</p>`;
+                } else {
+                    permCombResultDiv.innerHTML = `
+                        <h4 class="font-bold text-indigo-600">Kombinasi</h4>
+                        <p class="font-mono">C(${n}, ${r}) = n! / (r! * (n-r)!)</p>
+                        <p class="text-2xl font-bold mt-2">${result}</p>
+                        <p class="text-xs mt-1">Ini adalah jumlah cara memilih ${r} objek dari ${n} objek dimana urutan tidak penting (misal: memilih 3 orang untuk tim).</p>
+                    `;
+                }
+                 permCombResultDiv.classList.remove('hidden');
+            });
+
+            const diceFace = document.getElementById('dice-face');
+            const rollDiceBtn = document.getElementById('roll-dice');
+            const totalRollsSpan = document.getElementById('total-rolls');
+            const diceResultsDiv = document.getElementById('dice-results-display');
+            let diceRolls = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
+            let totalRolls = 0;
+
+            function updateDiceStats() {
+                totalRollsSpan.textContent = totalRolls;
+                let html = '';
+                for(let i = 1; i <= 6; i++) {
+                    const percentage = totalRolls > 0 ? ((diceRolls[i] / totalRolls) * 100).toFixed(1) : 0;
+                    html += `
+                        <div class="bg-gray-100 p-1 rounded">
+                            <span class="font-bold text-lg">${i}:</span> ${diceRolls[i]} <span class="text-xs text-gray-500">(${percentage}%)</span>
+                        </div>
+                    `;
+                }
+                diceResultsDiv.innerHTML = html;
+            }
+
+            rollDiceBtn.addEventListener('click', () => {
+                const result = Math.floor(Math.random() * 6) + 1;
+                diceFace.textContent = result;
+                diceRolls[result]++;
+                totalRolls++;
+                updateDiceStats();
+            });
+
+            updateDiceStats();
+        });
+    </script>
+</body>
+</html>
